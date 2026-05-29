@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 6 — AI, ML & Robotics Lesson Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #0d9488;
+    --blue:    #2563eb;
+    --purple:  #7c3aed;
+    --orange:  #ea580c;
+    --rose:    #e11d48;
+    --olive:   #65a30d;
+    --dark:    #0f172a;
+    --muted:   #64748b;
+    --bg:      #f0f9ff;
+    --card:    #ffffff;
+    --border:  #e2e8f0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0d9488 100%);
+    padding: 56px 24px 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0,100% 0,100% 88%,50% 100%,0 88%);
+  }
+  header::before {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  }
+  .circuit-dots {
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    background-image: radial-gradient(circle, rgba(13,148,136,0.3) 1px, transparent 1px);
+    background-size: 30px 30px;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
+
+  .grade-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13,148,136,0.25);
+    border: 1px solid rgba(13,148,136,0.5);
+    color: #5eead4;
+    font-family:'Poppins',sans-serif;
+    font-size:12px; font-weight:700; letter-spacing:3px;
+    padding: 6px 20px; border-radius:50px;
+    margin-bottom:20px;
+    position:relative; z-index:1;
+  }
+  header h1 {
+    font-family:'Poppins',sans-serif;
+    font-size: clamp(28px,5vw,52px);
+    font-weight:900;
+    color:#fff;
+    line-height:1.15;
+    position:relative; z-index:1;
+    margin-bottom:12px;
+  }
+  header h1 span { color:#5eead4; }
+  header p {
+    color:rgba(255,255,255,0.7);
+    font-size:15px; font-weight:500;
+    max-width:520px; margin:0 auto;
+    position:relative; z-index:1;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px;
+    max-width:980px; margin: -28px auto 44px;
+    padding: 0 20px;
+    position: relative; z-index:10;
+  }
+  .stat {
+    background:white;
+    border-radius:14px;
+    padding:14px 20px;
+    display:flex; align-items:center; gap:10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    border-bottom: 3px solid var(--teal);
+    min-width:130px;
+  }
+  .stat .ico { font-size:24px; }
+  .stat strong { display:block; font-size:15px; font-weight:800; color:var(--dark); }
+  .stat small { font-size:11px; color:var(--muted); font-weight:600; }
+
+  /* ── METHODOLOGY BANNER ── */
+  .method-banner {
+    max-width:980px; margin:0 auto 44px;
+    padding:0 20px;
+  }
+  .method-inner {
+    background: linear-gradient(135deg,#0f172a,#1e3a5f);
+    border-radius:20px;
+    padding:28px 32px;
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap:24px;
+    align-items:center;
+  }
+  .method-inner h3 {
+    font-family:'Poppins',sans-serif;
+    font-size:18px; font-weight:800; color:#fff;
+    margin-bottom:12px;
+  }
+  .method-pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .mpill {
+    background:rgba(13,148,136,0.2);
+    border:1px solid rgba(13,148,136,0.4);
+    color:#5eead4;
+    font-size:12px; font-weight:700;
+    padding:5px 14px; border-radius:20px;
+  }
+  .model-box {
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:16px 22px;
+    text-align:center;
+    min-width:140px;
+  }
+  .model-box .big { font-size:36px; font-weight:900; color:#5eead4; font-family:'Poppins',sans-serif; }
+  .model-box p { font-size:11px; color:rgba(255,255,255,0.6); font-weight:600; margin-top:4px; }
+
+  /* ── CONTAINER ── */
+  .container { max-width:980px; margin:0 auto; padding:0 20px; }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    display:flex; align-items:center; gap:14px;
+    margin: 40px 0 20px;
+  }
+  .sec-label h2 {
+    font-family:'Poppins',sans-serif;
+    font-size:22px; font-weight:800; color:var(--dark);
+    white-space:nowrap;
+  }
+  .sec-label .bar {
+    flex:1; height:2px;
+    background:linear-gradient(90deg,var(--teal),transparent);
+    border-radius:4px;
+  }
+
+  /* ── WEEKLY SCHEDULE ── */
+  .sched-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+    margin-bottom:40px;
+  }
+  .day-card {
+    background:white;
+    border-radius:16px;
+    padding:18px 14px;
+    text-align:center;
+    box-shadow:0 4px 16px rgba(0,0,0,0.06);
+    border-top:4px solid var(--teal);
+    transition:transform 0.2s;
+  }
+  .day-card:hover { transform:translateY(-4px); }
+  .day-card .day-ico { font-size:28px; margin-bottom:8px; }
+  .day-card .day-name { font-family:'Poppins',sans-serif; font-size:13px; font-weight:800; color:var(--dark); margin-bottom:6px; }
+  .day-card .day-desc { font-size:11px; color:var(--muted); font-weight:600; line-height:1.5; }
+
+  /* ── CHAPTER CARD ── */
+  .chapter {
+    background:var(--card);
+    border-radius:22px;
+    margin-bottom:24px;
+    overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    border:1.5px solid var(--border);
+    transition:box-shadow 0.2s;
+  }
+  .chapter:hover { box-shadow:0 8px 36px rgba(0,0,0,0.10); }
+
+  .ch-header {
+    padding:22px 26px;
+    display:flex; align-items:center; gap:16px;
+    cursor:pointer;
+    position:relative;
+  }
+  .ch-num {
+    width:56px; height:56px;
+    border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif;
+    font-size:22px; font-weight:900; color:#fff;
+    flex-shrink:0;
+  }
+  .ch-info { flex:1; }
+  .ch-info h3 {
+    font-family:'Poppins',sans-serif;
+    font-size:18px; font-weight:800;
+    margin-bottom:6px;
+  }
+  .ch-meta { display:flex; gap:8px; flex-wrap:wrap; }
+  .badge {
+    font-size:11px; font-weight:700;
+    padding:3px 10px; border-radius:20px;
+    background:#f1f5f9; color:var(--muted);
+  }
+  .toggle {
+    width:36px; height:36px; border-radius:50%;
+    border:2px solid var(--border);
+    background:white; font-size:16px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:all 0.3s; flex-shrink:0;
+  }
+  .chapter.open .toggle { transform:rotate(180deg); }
+
+  .ch-body {
+    display:none;
+    padding:4px 26px 26px;
+    animation:fadeSlide 0.3s ease;
+  }
+  .chapter.open .ch-body { display:block; }
+  @keyframes fadeSlide {
+    from{opacity:0;transform:translateY(-8px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* ── LESSON ITEM ── */
+  .lessons { display:grid; gap:10px; margin-bottom:20px; }
+  .lesson {
+    display:grid;
+    grid-template-columns:36px 1fr;
+    gap:14px;
+    align-items:start;
+    background:#f8fafc;
+    border-radius:14px;
+    padding:14px 16px;
+    border-left:4px solid transparent;
+    transition:all 0.2s;
+  }
+  .lesson:hover { background:#f0fdfa; border-left-color:var(--teal); }
+  .l-num {
+    width:36px; height:36px;
+    border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif;
+    font-size:13px; font-weight:800; color:#fff;
+    flex-shrink:0;
+  }
+  .l-content h4 { font-size:14px; font-weight:800; margin-bottom:4px; color:var(--dark); }
+  .l-content p { font-size:12px; color:var(--muted); font-weight:500; line-height:1.6; }
+  .l-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .ltag {
+    font-size:10px; font-weight:700;
+    padding:2px 9px; border-radius:20px;
+  }
+  .t-theory  { background:#dbeafe; color:#1e40af; }
+  .t-scratch { background:#d1fae5; color:#065f46; }
+  .t-debate  { background:#fce7f3; color:#9d174d; }
+  .t-project { background:#fef3c7; color:#92400e; }
+  .t-lab     { background:#ede9fe; color:#5b21b6; }
+  .t-quiz    { background:#ffedd5; color:#9a3412; }
+
+  /* ── INFO BOXES ── */
+  .info-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media(max-width:600px){ .info-row{grid-template-columns:1fr;} }
+
+  .info-box {
+    border-radius:14px;
+    padding:16px 18px;
+  }
+  .info-box h4 {
+    font-family:'Poppins',sans-serif;
+    font-size:14px; font-weight:800;
+    margin-bottom:10px;
+    display:flex; align-items:center; gap:6px;
+  }
+  .info-box ul { list-style:none; }
+  .info-box ul li {
+    font-size:12px; font-weight:600;
+    padding:4px 0;
+    border-bottom:1px solid rgba(0,0,0,0.06);
+    display:flex; align-items:flex-start; gap:8px;
+    color:var(--dark);
+  }
+  .info-box ul li:last-child { border:none; }
+  .info-box ul li::before { font-size:13px; flex-shrink:0; }
+
+  .box-tools { background:#f0fdf4; border:1.5px solid #bbf7d0; }
+  .box-tools h4 { color:#15803d; }
+  .box-tools ul li::before { content:'🔧'; }
+
+  .box-tips { background:#fef9f0; border:1.5px solid #fed7aa; }
+  .box-tips h4 { color:#c2410c; }
+  .box-tips ul li::before { content:'💡'; }
+
+  /* ── MODEL STRIP ── */
+  .model-strip {
+    background:linear-gradient(135deg,#f0fdf4,#ecfdf5);
+    border:1.5px solid #bbf7d0;
+    border-radius:16px;
+    padding:18px 20px;
+    margin-bottom:20px;
+  }
+  .model-strip h4 {
+    font-family:'Poppins',sans-serif;
+    font-size:14px; font-weight:800; color:#15803d;
+    margin-bottom:12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .model-steps {
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  }
+  .mstep {
+    background:white;
+    border-radius:10px;
+    padding:8px 16px;
+    font-size:13px; font-weight:700; color:var(--dark);
+    box-shadow:0 2px 8px rgba(0,0,0,0.06);
+    display:flex; align-items:center; gap:6px;
+  }
+  .arrow { color:var(--teal); font-size:18px; font-weight:900; }
+
+  /* ── PROJECTS GRID ── */
+  .proj-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:14px; margin-top:12px;
+  }
+  .proj-card {
+    background:white;
+    border-radius:18px;
+    padding:20px 14px;
+    text-align:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.07);
+    border:2px solid transparent;
+    transition:all 0.2s;
+  }
+  .proj-card:hover { border-color:var(--teal); transform:translateY(-3px); }
+  .proj-card .p-ico { font-size:32px; margin-bottom:10px; }
+  .proj-card h4 { font-size:13px; font-weight:800; color:var(--dark); margin-bottom:5px; }
+  .proj-card p { font-size:11px; color:var(--muted); font-weight:600; }
+  .proj-card .p-ch { font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; background:#f0fdf4; color:#15803d; margin-top:8px; display:inline-block; }
+
+  /* ── ASSESSMENT BOX ── */
+  .assess-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px; margin-top:12px;
+  }
+  @media(max-width:600px){ .assess-grid{grid-template-columns:1fr 1fr;} }
+  .assess-card {
+    background:white;
+    border-radius:14px;
+    padding:18px 16px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.06);
+    border-top:3px solid var(--teal);
+  }
+  .assess-card h4 { font-size:13px; font-weight:800; color:var(--dark); margin-bottom:10px; }
+  .assess-card ul { list-style:none; }
+  .assess-card ul li { font-size:11px; font-weight:600; color:var(--muted); padding:3px 0; display:flex; gap:6px; }
+  .assess-card ul li::before { content:'✓'; color:var(--teal); font-weight:900; }
+
+  /* ── CHAPTER COLORS ── */
+  .c1 .ch-num { background:linear-gradient(135deg,#ec4899,#8b5cf6); }
+  .c1 .ch-info h3 { color:#8b5cf6; }
+  .c1 .l-num { background:#8b5cf6; }
+  .c1 .lesson:hover { border-left-color:#8b5cf6; }
+
+  .c2 .ch-num { background:linear-gradient(135deg,#f97316,#fbbf24); }
+  .c2 .ch-info h3 { color:#ea580c; }
+  .c2 .l-num { background:#ea580c; }
+  .c2 .lesson:hover { border-left-color:#ea580c; }
+
+  .c3 .ch-num { background:linear-gradient(135deg,#2563eb,#06b6d4); }
+  .c3 .ch-info h3 { color:#2563eb; }
+  .c3 .l-num { background:#2563eb; }
+  .c3 .lesson:hover { border-left-color:#2563eb; }
+
+  .c4 .ch-num { background:linear-gradient(135deg,#0d9488,#10b981); }
+  .c4 .ch-info h3 { color:#0d9488; }
+  .c4 .l-num { background:#0d9488; }
+  .c4 .lesson:hover { border-left-color:#0d9488; }
+
+  .c5 .ch-num { background:linear-gradient(135deg,#78350f,#b45309); }
+  .c5 .ch-info h3 { color:#78350f; }
+  .c5 .l-num { background:#78350f; }
+  .c5 .lesson:hover { border-left-color:#78350f; }
+
+  .c6 .ch-num { background:linear-gradient(135deg,#65a30d,#16a34a); }
+  .c6 .ch-info h3 { color:#65a30d; }
+  .c6 .l-num { background:#65a30d; }
+  .c6 .lesson:hover { border-left-color:#65a30d; }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+    gap:12px;
+    margin-bottom:40px;
+  }
+  .tl-item {
+    background:white;
+    border-radius:14px;
+    padding:16px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.07);
+    border-left:4px solid var(--teal);
+    position:relative;
+  }
+  .tl-week { font-size:11px; font-weight:800; color:var(--teal); margin-bottom:6px; }
+  .tl-ch { font-size:13px; font-weight:800; color:var(--dark); margin-bottom:4px; }
+  .tl-tag { font-size:10px; font-weight:700; color:var(--muted); }
+
+  footer {
+    text-align:center;
+    padding:40px 20px;
+    color:var(--muted);
+    font-size:13px; font-weight:600;
+  }
+
+  @media(max-width:600px){
+    .sched-grid { grid-template-columns:repeat(2,1fr); }
+    .ch-header { padding:16px; }
+    .ch-body { padding:4px 16px 20px; }
+    .method-inner { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="circuit-dots"></div>
+  <div class="grade-pill">⚡ CLASS 6 · ONLINE LESSON PLAN · AI & SMART TECH</div>
+  <h1>AI, ML, Scratch &<br><span>Smart Technologies</span> 🧠</h1>
+  <p>Deeper neural networks, busting AI myths, internet AI, Scratch coding, robotics & AIoT — all online!</p>
+</header>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><span class="ico">📚</span><div><strong>6 Chapters</strong><small>Full Curriculum</small></div></div>
+  <div class="stat"><span class="ico">📅</span><div><strong>18 Lessons</strong><small>~45 min each</small></div></div>
+  <div class="stat"><span class="ico">💻</span><div><strong>Scratch Coding</strong><small>Block-based AI</small></div></div>
+  <div class="stat"><span class="ico">🎯</span><div><strong>6 Projects</strong><small>Hands-on Fun</small></div></div>
+  <div class="stat"><span class="ico">📝</span><div><strong>2 Test Papers</strong><small>pg 42 & 89</small></div></div>
+</div>
+
+<!-- METHODOLOGY BANNER -->
+<div class="method-banner">
+  <div class="method-inner">
+    <div>
+      <h3>📐 Teaching Methodology — 70·20·10 Model</h3>
+      <div class="method-pills">
+        <span class="mpill">70% Hands-on Practice</span>
+        <span class="mpill">20% Discussion & Collaboration</span>
+        <span class="mpill">10% Theory</span>
+        <span class="mpill">Explain → Demo → Practice → Project</span>
+        <span class="mpill">Visual-First Learning</span>
+        <span class="mpill">Breakout Debates</span>
+        <span class="mpill">Scratch Coding Labs</span>
+      </div>
+    </div>
+    <div class="model-box">
+      <div class="big">70%</div>
+      <p>Practical &<br>Project Work</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- WEEKLY STRUCTURE -->
+  <div class="sec-label">
+    <h2>📅 Weekly Teaching Structure</h2>
+    <div class="bar"></div>
+  </div>
+
+  <div class="sched-grid" style="margin-bottom:32px;">
+    <div class="day-card">
+      <div class="day-ico">📖</div>
+      <div class="day-name">Day 1</div>
+      <div class="day-desc">Concept Explanation + Visual Demo + Real-life Examples</div>
+    </div>
+    <div class="day-card">
+      <div class="day-ico">🎬</div>
+      <div class="day-name">Day 2</div>
+      <div class="day-desc">Animations, Videos, Diagrams + Group Discussion</div>
+    </div>
+    <div class="day-card">
+      <div class="day-ico">💻</div>
+      <div class="day-name">Day 3</div>
+      <div class="day-desc">Scratch / Lab Practical + Online Activity</div>
+    </div>
+    <div class="day-card">
+      <div class="day-ico">🚀</div>
+      <div class="day-name">Day 4</div>
+      <div class="day-desc">Project Work + Peer Review + Presentations</div>
+    </div>
+    <div class="day-card">
+      <div class="day-ico">📝</div>
+      <div class="day-name">Day 5</div>
+      <div class="day-desc">Quiz + Revision + Viva Questions + Feedback</div>
+    </div>
+  </div>
+
+  <!-- 12-WEEK TIMELINE -->
+  <div class="sec-label">
+    <h2>🗓 12-Week Delivery Timeline</h2>
+    <div class="bar"></div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-week">Week 1–2</div><div class="tl-ch">Ch 1: Neural Networks</div><div class="tl-tag">Test Paper 1 → Wk 4</div></div>
+    <div class="tl-item"><div class="tl-week">Week 3</div><div class="tl-ch">Ch 2: AI Myths & Facts</div><div class="tl-tag">Debate + Poster</div></div>
+    <div class="tl-item" style="border-left-color:#2563eb;"><div class="tl-week">Week 4</div><div class="tl-ch">Ch 3: AI & Internet</div><div class="tl-tag">📝 Test Paper 1</div></div>
+    <div class="tl-item" style="border-left-color:#0d9488;"><div class="tl-week">Week 5–7</div><div class="tl-ch">Ch 4: Scratch & Algorithms</div><div class="tl-tag">Coding Labs ×3</div></div>
+    <div class="tl-item" style="border-left-color:#78350f;"><div class="tl-week">Week 8–9</div><div class="tl-ch">Ch 5: Robotics & AI</div><div class="tl-tag">Robot Design</div></div>
+    <div class="tl-item" style="border-left-color:#65a30d;"><div class="tl-week">Week 10–12</div><div class="tl-ch">Ch 6: AIoT + Projects</div><div class="tl-tag">📝 Test Paper 2</div></div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="sec-label">
+    <h2>📖 Chapter-wise Lesson Plans</h2>
+    <div class="bar"></div>
+  </div>
+
+  <!-- ── CHAPTER 1 ── -->
+  <div class="chapter c1 open" id="ch1">
+    <div class="ch-header" onclick="toggle('ch1')">
+      <div class="ch-num">1</div>
+      <div class="ch-info">
+        <h3>Neural Networks — A Deeper Understanding</h3>
+        <div class="ch-meta">
+          <span class="badge">📄 Page 7</span>
+          <span class="badge">⏱ 3 Lessons</span>
+          <span class="badge">🧠 Conceptual + Visual</span>
+          <span class="badge">🔬 Deeper than Class 5</span>
+        </div>
+      </div>
+      <button class="toggle">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="model-strip">
+        <h4>🔄 Lesson Flow — Explain → Demo → Practice → Project</h4>
+        <div class="model-steps">
+          <div class="mstep">📖 Simple Explanation</div><span class="arrow">→</span>
+          <div class="mstep">🎬 Real-life Example</div><span class="arrow">→</span>
+          <div class="mstep">🎮 Classroom Activity</div><span class="arrow">→</span>
+          <div class="mstep">💻 Mini Coding Task</div><span class="arrow">→</span>
+          <div class="mstep">🚀 Project</div>
+        </div>
+      </div>
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-num">L1</div>
+          <div class="l-content">
+            <h4>Neural Network Basics + Human Brain vs Artificial Neurons</h4>
+            <p>Start with a diagram of the human brain and map each part to an AI equivalent. Play the "human chain" game — students pass a message, each adding a decision. Introduce nodes, connections, input → output. Compare reflex actions vs AI pattern recognition.</p>
+            <div class="l-tags"><span class="ltag t-theory">📖 Concept</span><span class="ltag t-lab">🎮 Human Chain Game</span><span class="ltag t-quiz">📊 Mentimeter Poll</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L2</div>
+          <div class="l-content">
+            <h4>Perceptron, Deep Thinking & Types of Neural Networks</h4>
+            <p>Introduce the perceptron as the simplest AI decision-maker — spam/not spam, happy/sad. Build up to hidden layers with the "layered relay race" analogy. Show types using diagrams only (no technical formulas): simple, deep, image, voice. Use TF Playground visually.</p>
+            <div class="l-tags"><span class="ltag t-theory">📖 Diagram</span><span class="ltag t-lab">🧩 TF Playground</span><span class="ltag t-quiz">📝 Match Activity</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L3</div>
+          <div class="l-content">
+            <h4>Training a Neural Network + Can AI Think Like Humans? (Debate)</h4>
+            <p>Show how AI learns from data — good data vs bad data. Use the image sorting game (Teachable Machine). Debate: "Can AI replace teachers?" / "Can robots feel emotions?" — structured 2-minute turns. Mini project: Neural network poster (Canva).</p>
+            <div class="l-tags"><span class="ltag t-debate">💬 Live Debate</span><span class="ltag t-lab">🔧 Teachable Machine</span><span class="ltag t-project">🚀 Canva Poster</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-box box-tools">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>TensorFlow Playground (visual layers)</li>
+            <li>Google Teachable Machine</li>
+            <li>Canva poster design</li>
+            <li>Jamboard brain diagram</li>
+            <li>Zoom breakout debates</li>
+          </ul>
+        </div>
+        <div class="info-box box-tips">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Use 3Blue1Brown's "Neural Network" video (first 5 mins)</li>
+            <li>Human chain game works brilliantly in Zoom — each student adds a decision before passing</li>
+            <li>For diagrams, draw live on screen using Excalidraw</li>
+            <li>Assign "Build a Neural Network Chart" as the mini project</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHAPTER 2 ── -->
+  <div class="chapter c2" id="ch2">
+    <div class="ch-header" onclick="toggle('ch2')">
+      <div class="ch-num">2</div>
+      <div class="ch-info">
+        <h3>Myths and Facts of AI</h3>
+        <div class="ch-meta">
+          <span class="badge">📄 Page 20</span>
+          <span class="badge">⏱ 2 Lessons</span>
+          <span class="badge">🎭 Critical Thinking</span>
+          <span class="badge">🎬 Hollywood vs Reality</span>
+        </div>
+      </div>
+      <button class="toggle">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-num">L4</div>
+          <div class="l-content">
+            <h4>Common AI Myths vs Real Facts + Hollywood vs Reality</h4>
+            <p>Start with movie clips (short 30-sec AI scenes from popular films). Students guess: "Real or Fake AI?" Bust myths one by one — AI taking over the world, robots replacing all humans, AI having emotions. Show actual AI capabilities vs fictional ones in a table.</p>
+            <div class="l-tags"><span class="ltag t-debate">🎬 Movie Clips</span><span class="ltag t-quiz">📊 Myth or Fact Quiz</span><span class="ltag t-lab">📋 Comparison Table</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L5</div>
+          <div class="l-content">
+            <h4>AI vs Human Intelligence + Can AI Think on Its Own? + Deepfake Awareness</h4>
+            <p>T-chart comparison: creativity, emotions, speed, memory, decision-making. Introduce deepfakes — show an example (age-appropriate), discuss detection. Debate: "Should humans always control AI?" Add: fake news detection basics, cyber safety mindset.</p>
+            <div class="l-tags"><span class="ltag t-debate">💬 Class Debate</span><span class="ltag t-project">🚀 AI Myths Poster</span><span class="ltag t-quiz">📝 Roleplay Busting AI Myths</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-box box-tools">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>Kahoot "Myth or Fact" Quiz</li>
+            <li>Padlet — students post AI myths they've heard</li>
+            <li>Canva — AI Myths Poster project (pg 92)</li>
+            <li>Google Slides comparison table</li>
+          </ul>
+        </div>
+        <div class="info-box box-tips">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Project on page 92: "Role Play — Busting AI Myths!" — perfect for this chapter</li>
+            <li>Use Mentimeter word cloud: "What do you think AI can do?"</li>
+            <li>Keep deepfake discussion age-appropriate — focus on detection, not creation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHAPTER 3 ── -->
+  <div class="chapter c3" id="ch3">
+    <div class="ch-header" onclick="toggle('ch3')">
+      <div class="ch-num">3</div>
+      <div class="ch-info">
+        <h3>AI and The Internet</h3>
+        <div class="ch-meta">
+          <span class="badge">📄 Page 30</span>
+          <span class="badge">⏱ 2 Lessons</span>
+          <span class="badge">🌐 Internet + Safety</span>
+          <span class="badge">📝 Test Paper 1 after this</span>
+        </div>
+      </div>
+      <button class="toggle">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-num">L6</div>
+          <div class="l-content">
+            <h4>Search Engines + How AI Powers Google, YouTube & Voice Search</h4>
+            <p>Live demo: type the same query into Google — show how suggestions change per person (personalization). Explain ranking algorithms in simple terms. Introduce voice search, smart ranking. Activity: "Smart Keyword Search Challenge" — who gets better results?</p>
+            <div class="l-tags"><span class="ltag t-lab">🔍 Live Google Demo</span><span class="ltag t-quiz">📊 Keyword Challenge</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L7</div>
+          <div class="l-content">
+            <h4>AI in Social Media + Online Safety + Spam & Fake Account Detection</h4>
+            <p>How Instagram, YouTube suggest content. Smart filters and effects. Danger zone: addictive algorithms, screen time. Strong password creation activity. Discuss: how AI detects spam and fake accounts. Internet Safety Poster project (pg 93).</p>
+            <div class="l-tags"><span class="ltag t-project">🚀 Password Poster (pg 93)</span><span class="ltag t-quiz">📝 Test Paper 1</span><span class="ltag t-debate">🔒 Cyber Safety Roleplay</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-box box-tools">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>Google — live personalized search demo</li>
+            <li>Password strength checker (HowSecureIsMyPassword)</li>
+            <li>Google Forms — Test Paper 1 (auto-graded)</li>
+            <li>Canva — Password Protection Poster</li>
+          </ul>
+        </div>
+        <div class="info-box box-tips">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Password poster (pg 93) is a great homework assignment after L7</li>
+            <li>Use "Compare search results" activity — same query, different browsers</li>
+            <li>Conduct Test Paper 1 (pg 42) on Google Forms with timer</li>
+            <li>Add screen-time discussion — tie to responsible AI use</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHAPTER 4 ── -->
+  <div class="chapter c4" id="ch4">
+    <div class="ch-header" onclick="toggle('ch4')">
+      <div class="ch-num">4</div>
+      <div class="ch-info">
+        <h3>Introducing Brains of AI & Scratch Coding</h3>
+        <div class="ch-meta">
+          <span class="badge">📄 Page 44</span>
+          <span class="badge">⏱ 4 Lessons · CODING!</span>
+          <span class="badge">💻 Scratch + Algorithms</span>
+          <span class="badge">🎮 Video Sensing AI</span>
+        </div>
+      </div>
+      <button class="toggle">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-num">L8</div>
+          <div class="l-content">
+            <h4>What is an Algorithm? — Logical Thinking</h4>
+            <p>Algorithm = step-by-step recipe. Sandwich-making algorithm → classroom instruction game → daily routine algorithm. Muffin Tin Algorithm Activity (pg 94): students map their morning routine as steps in a tin grid. Connect to how AI follows algorithms.</p>
+            <div class="l-tags"><span class="ltag t-theory">📖 Concept</span><span class="ltag t-lab">🧁 Muffin Tin Activity (pg 94)</span><span class="ltag t-quiz">📊 Sequencing Quiz</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L9</div>
+          <div class="l-content">
+            <h4>Basics of Scratch — Interface, Sprites, Stage & Events</h4>
+            <p>Live tour of scratch.mit.edu in screen share. Introduce sprites, stage, backdrop. Add an event block (green flag clicked → move). Students create their first animated character in 20 minutes. Save and share project link in chat.</p>
+            <div class="l-tags"><span class="ltag t-scratch">💻 Scratch Lab 1</span><span class="ltag t-lab">🎮 First Animation</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L10</div>
+          <div class="l-content">
+            <h4>Scratch Code Blocks — Loops, Conditions, Variables & Game Logic</h4>
+            <p>Introduce Motion, Looks, Sound blocks. Build a simple interactive story or quiz game using if/else conditions and loops. Introduce variables with a score counter. Connect to AI chatbot logic — how AI decides what to say next.</p>
+            <div class="l-tags"><span class="ltag t-scratch">💻 Scratch Lab 2</span><span class="ltag t-project">🚀 Interactive Story/Game</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L11</div>
+          <div class="l-content">
+            <h4>Video Sensing in Scratch — Exploring AI through Motion Detection</h4>
+            <p>Enable camera in Scratch. Use Video Sensing extension — motion triggers events. Build a motion-controlled game: wave your hand to control a sprite. Connect to real AI: how cameras and motion sensors power smart devices. Students share screen for live demo.</p>
+            <div class="l-tags"><span class="ltag t-scratch">💻 Scratch Lab 3 — AI Sensing</span><span class="ltag t-project">🚀 Motion Game Project</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-box box-tools">
+          <h4>🔧 Tools for Scratch Chapter</h4>
+          <ul>
+            <li>scratch.mit.edu (free, runs in browser)</li>
+            <li>Scratch offline editor (for slow internet)</li>
+            <li>Video Sensing extension (built into Scratch)</li>
+            <li>Google Classroom — submit project links</li>
+            <li>Excalidraw — draw algorithm flowcharts</li>
+          </ul>
+        </div>
+        <div class="info-box box-tips">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Always share your screen while coding live — students follow along</li>
+            <li>Give 5-min free exploration time before each Scratch lesson</li>
+            <li>Muffin Tin Activity (pg 94) — use a printed grid or Google Slides</li>
+            <li>For Video Sensing, ensure students have camera access before class</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHAPTER 5 ── -->
+  <div class="chapter c5" id="ch5">
+    <div class="ch-header" onclick="toggle('ch5')">
+      <div class="ch-num">5</div>
+      <div class="ch-info">
+        <h3>Robotics and AI</h3>
+        <div class="ch-meta">
+          <span class="badge">📄 Page 58</span>
+          <span class="badge">⏱ 3 Lessons</span>
+          <span class="badge">🤖 Robot Design</span>
+          <span class="badge">⚙️ AI + Automation</span>
+        </div>
+      </div>
+      <button class="toggle">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-num">L12</div>
+          <div class="l-content">
+            <h4>What is Robotics? + Essential Parts of a Robot</h4>
+            <p>Types of robots: industrial, medical, educational, space, rescue. Label a robot diagram: sensors, motors, controller, power, AI brain. Watch: Boston Dynamics robot video. Robot movement roleplay — students mime robot actions with "sensor" inputs from teacher calling out obstacles.</p>
+            <div class="l-tags"><span class="ltag t-theory">📖 Concept</span><span class="ltag t-lab">🎬 Video + Roleplay</span><span class="ltag t-quiz">📝 Diagram Labelling</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L13</div>
+          <div class="l-content">
+            <h4>How AI Powers Modern Robots — Smart Decision Making</h4>
+            <p>Voice commands, object recognition, automation. Real examples: delivery robots, smart vacuum cleaners (Roomba), surgical robots. How does Roomba "know" where the wall is? Introduce sensor-based decision logic. Students research one modern AI robot and post on Padlet.</p>
+            <div class="l-tags"><span class="ltag t-lab">🔍 Research Task</span><span class="ltag t-quiz">📌 Padlet Post</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L14</div>
+          <div class="l-content">
+            <h4>Importance in Society + Benefits & Drawbacks + Debate</h4>
+            <p>Applications in healthcare, factories, space, agriculture, disaster rescue. Honest look at drawbacks: job concerns, cost, technical dependency. Structured debate: "Are robots more helpful or harmful?" — 2 teams, 2 mins each side, class vote. Project: "Robotics Engineer for a Day!" (pg 95).</p>
+            <div class="l-tags"><span class="ltag t-debate">💬 Live Debate</span><span class="ltag t-project">🚀 Robotics Engineer (pg 95)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-box box-tools">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>YouTube: Boston Dynamics "Atlas" demo</li>
+            <li>Tinkercad (online robot model)</li>
+            <li>Padlet — robot research board</li>
+            <li>Mentimeter — debate vote</li>
+          </ul>
+        </div>
+        <div class="info-box box-tips">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>"Robotics Engineer for a Day" project (pg 95) — students design their dream robot on paper or Canva</li>
+            <li>Drone technology and agricultural robots are great additions for curiosity</li>
+            <li>Use Tinkercad for a simple 3D robot model if time permits</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHAPTER 6 ── -->
+  <div class="chapter c6" id="ch6">
+    <div class="ch-header" onclick="toggle('ch6')">
+      <div class="ch-num">6</div>
+      <div class="ch-info">
+        <h3>AIoT & Smart Recognition Technologies</h3>
+        <div class="ch-meta">
+          <span class="badge">📄 Page 72</span>
+          <span class="badge">⏱ 4 Lessons</span>
+          <span class="badge">🌐 AI + Internet of Things</span>
+          <span class="badge">👤 Face & Speech Recognition</span>
+          <span class="badge">📝 Test Paper 2 after</span>
+        </div>
+      </div>
+      <button class="toggle">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="l-num">L15</div>
+          <div class="l-content">
+            <h4>What is AIoT? — AI + Internet of Things</h4>
+            <p>AIoT = AI brain + connected devices. Smart home tour: smart bulb, thermostat, door lock, fridge. How do they "talk" to each other? Identify AIoT devices at home — students make a list and share in chat. Connect to smart cities and smart traffic systems.</p>
+            <div class="l-tags"><span class="ltag t-theory">📖 Concept</span><span class="ltag t-lab">🏠 Smart Home Hunt Activity</span><span class="ltag t-quiz">📊 Device Identification Quiz</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L16</div>
+          <div class="l-content">
+            <h4>Applications of AIoT — Smart Cities, Healthcare & Agriculture</h4>
+            <p>Deep dive into 3 sectors: Smart cities (traffic lights that adapt), Smart healthcare (wearable monitors), Smart agriculture (soil sensors + drone irrigation). "Smart Tech, Smarter Life" project (pg 91) — students map one AIoT solution for their own town or school.</p>
+            <div class="l-tags"><span class="ltag t-project">🚀 Smart Tech Project (pg 91)</span><span class="ltag t-debate">💬 Group Discussion</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L17</div>
+          <div class="l-content">
+            <h4>OCR + Speech Recognition + How AI Recognises Voice</h4>
+            <p>What is OCR? (AI reading text from images). Live demo: Google Lens scanning a book page. How does Siri/Google Assistant recognize your voice? Explain voice pattern matching simply. "AI Face Spotting: Real or Not?" activity (pg 96) — students spot AI-generated faces.</p>
+            <div class="l-tags"><span class="ltag t-lab">🔬 Google Lens Demo</span><span class="ltag t-project">🚀 AI Face Spotting (pg 96)</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="l-num">L18</div>
+          <div class="l-content">
+            <h4>How AI Recognises Faces + Final Review + Test Paper 2</h4>
+            <p>Face recognition steps: detect face → map features → compare database → identify. Privacy discussion: should AI recognize our faces in public? Career spotlight: what jobs work with these technologies? Final recap of all 6 chapters. Test Paper 2 (pg 89) via Google Forms.</p>
+            <div class="l-tags"><span class="ltag t-debate">💬 Privacy Debate</span><span class="ltag t-quiz">📝 Test Paper 2 (pg 89)</span><span class="ltag t-project">🎓 Career Spotlight</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="info-row">
+        <div class="info-box box-tools">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>Google Lens (OCR demo, live)</li>
+            <li>Canva — Smart Home model/poster</li>
+            <li>Google Forms — Test Paper 2 auto-graded</li>
+            <li>Padlet — Smart City ideas board</li>
+            <li>AI image detector (for face spotting activity)</li>
+          </ul>
+        </div>
+        <div class="info-box box-tips">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Google Lens scan demo is always a crowd-pleaser — scan a textbook page live</li>
+            <li>"AI Face Spotting" (pg 96) trains real digital literacy skills</li>
+            <li>Career spotlight: AI Engineer, IoT Developer, Data Scientist — show salary ranges</li>
+            <li>Conduct Test Paper 2 (pg 89) as timed Google Form with 30 mins limit</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="sec-label">
+    <h2>🚀 All Book Projects — Mapped to Lessons</h2>
+    <div class="bar"></div>
+  </div>
+
+  <div class="proj-grid" style="margin-bottom:40px;">
+    <div class="proj-card">
+      <div class="p-ico">💡</div>
+      <h4>Smart Tech, Smarter Life!</h4>
+      <p>Map an AIoT solution for your town</p>
+      <span class="p-ch">Ch 6 · pg 91</span>
+    </div>
+    <div class="proj-card">
+      <div class="p-ico">🎭</div>
+      <h4>Role Play — Busting AI Myths!</h4>
+      <p>Debate & roleplay AI misconceptions</p>
+      <span class="p-ch">Ch 2 · pg 92</span>
+    </div>
+    <div class="proj-card">
+      <div class="p-ico">🔒</div>
+      <h4>Password Protection Poster</h4>
+      <p>Design an internet safety poster</p>
+      <span class="p-ch">Ch 3 · pg 93</span>
+    </div>
+    <div class="proj-card">
+      <div class="p-ico">🧁</div>
+      <h4>Muffin Tin Algorithm Activity</h4>
+      <p>Map your routine as algorithm steps</p>
+      <span class="p-ch">Ch 4 · pg 94</span>
+    </div>
+    <div class="proj-card">
+      <div class="p-ico">🤖</div>
+      <h4>Robotics Engineer for a Day!</h4>
+      <p>Design your dream robot with AI features</p>
+      <span class="p-ch">Ch 5 · pg 95</span>
+    </div>
+    <div class="proj-card">
+      <div class="p-ico">👤</div>
+      <h4>AI Face Spotting: Real or Not?</h4>
+      <p>Identify AI-generated vs real photos</p>
+      <span class="p-ch">Ch 6 · pg 96</span>
+    </div>
+  </div>
+
+  <!-- ASSESSMENT -->
+  <div class="sec-label">
+    <h2>📝 Assessment Structure</h2>
+    <div class="bar"></div>
+  </div>
+
+  <div class="assess-grid" style="margin-bottom:48px;">
+    <div class="assess-card">
+      <h4>📖 Theory</h4>
+      <ul>
+        <li>MCQs</li>
+        <li>True / False</li>
+        <li>Fill in the blanks</li>
+        <li>Short answer</li>
+        <li>Diagram labelling</li>
+      </ul>
+    </div>
+    <div class="assess-card">
+      <h4>💻 Practical</h4>
+      <ul>
+        <li>Scratch projects (×3 labs)</li>
+        <li>AI activity worksheets</li>
+        <li>Poster creation (Canva)</li>
+        <li>Video Sensing game</li>
+        <li>Google Lens demo</li>
+      </ul>
+    </div>
+    <div class="assess-card">
+      <h4>🎯 Skills Evaluated</h4>
+      <ul>
+        <li>Coding logic (Scratch)</li>
+        <li>Creativity & design</li>
+        <li>Communication (debates)</li>
+        <li>Innovation & ideas</li>
+        <li>Team collaboration</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>🎓 Class 6 · AI, ML, Scratch & Smart Technologies · Online Lesson Plan</p>
+  <p style="margin-top:6px;">6 Chapters · 18 Lessons · 6 Projects · 2 Test Papers · 3 Scratch Coding Labs</p>
+  <p style="margin-top:6px;">Teaching Model: 70% Practical · 20% Discussion · 10% Theory</p>
+</footer>
+
+<script>
+  function toggle(id){
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

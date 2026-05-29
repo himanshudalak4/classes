@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 — AI, ML & Robotics Lesson Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7c3aed;
+    --pink: #ec4899;
+    --orange: #f97316;
+    --green: #10b981;
+    --blue: #3b82f6;
+    --brown: #78350f;
+    --bg: #fdf4ff;
+    --card-bg: #ffffff;
+    --text: #1e1b4b;
+    --muted: #6b7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Animated star background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(124,58,237,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(236,72,153,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(59,130,246,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 40%, #ec4899 100%);
+    padding: 48px 20px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  }
+
+  header::before {
+    content: '🤖 🧠 ⚡ 🌟 🔬 💡 🦾 🎯';
+    position: absolute;
+    top: 10px; left: 0; right: 0;
+    font-size: 22px;
+    letter-spacing: 18px;
+    opacity: 0.25;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  header .grade-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.5);
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 14px;
+    letter-spacing: 3px;
+    padding: 6px 20px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(32px, 6vw, 56px);
+    color: #fff;
+    line-height: 1.1;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    margin-bottom: 12px;
+  }
+
+  header p {
+    color: rgba(255,255,255,0.88);
+    font-size: 16px;
+    font-weight: 600;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* OVERVIEW STRIP */
+  .overview-strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: -24px auto 40px;
+    padding: 0 20px;
+    max-width: 960px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ov-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 30px rgba(124,58,237,0.12);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    border-top: 4px solid var(--purple);
+  }
+
+  .ov-card .icon { font-size: 22px; }
+  .ov-card span { color: var(--muted); font-weight: 600; font-size: 12px; display: block; }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 44px 0 20px;
+  }
+
+  .section-label h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 26px;
+    color: var(--purple);
+  }
+
+  .section-label .line {
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), transparent);
+    border-radius: 4px;
+  }
+
+  /* CHAPTER CARD */
+  .chapter {
+    background: var(--card-bg);
+    border-radius: 24px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    border: 1.5px solid #ede9fe;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .chapter:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(124,58,237,0.14);
+  }
+
+  .chapter-header {
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .ch-num {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 24px;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .ch-title { flex: 1; }
+  .ch-title h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .ch-title .meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .ch-title .meta span {
+    background: #f3f4f6;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .toggle-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f3f4f6;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .chapter.open .toggle-btn { transform: rotate(180deg); background: #ede9fe; }
+
+  .chapter-body {
+    display: none;
+    padding: 0 28px 28px;
+    animation: slideDown 0.3s ease;
+  }
+
+  .chapter.open .chapter-body { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* LESSON TABLE */
+  .lesson-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  .lesson-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 12px;
+    align-items: start;
+    background: #fafafa;
+    border-radius: 14px;
+    padding: 14px 16px;
+    border-left: 4px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .lesson-row:hover { background: #f5f3ff; border-left-color: var(--purple); }
+
+  .lesson-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--purple);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .lesson-content h4 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .lesson-content p { font-size: 12px; color: var(--muted); font-weight: 600; line-height: 1.5; }
+
+  .lesson-tags { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .tag-online { background: #dbeafe; color: #1d4ed8; }
+  .tag-activity { background: #dcfce7; color: #15803d; }
+  .tag-quiz { background: #fef3c7; color: #92400e; }
+  .tag-project { background: #fce7f3; color: #9d174d; }
+
+  /* ACTIVITIES */
+  .activities-section {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1.5px solid #bbf7d0;
+  }
+
+  .activities-section h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 16px;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .activity-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .activity-item {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  /* TIPS BOX */
+  .tips-box {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+    border-radius: 16px;
+    padding: 16px 20px;
+    border: 1.5px solid #fbcfe8;
+  }
+
+  .tips-box h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 16px;
+    color: var(--pink);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .tips-box ul { list-style: none; }
+  .tips-box ul li {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 5px 0;
+    border-bottom: 1px dashed #fbcfe8;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tips-box ul li:last-child { border: none; }
+  .tips-box ul li::before { content: '💡'; font-size: 14px; flex-shrink: 0; }
+
+  /* PROJECTS SECTION */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .project-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 16px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .project-card:hover { border-color: var(--purple); transform: scale(1.03); }
+  .project-card .emoji { font-size: 36px; margin-bottom: 10px; }
+  .project-card h4 { font-size: 13px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+  .project-card p { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+  /* WEEKLY SCHEDULE */
+  .schedule-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 8px;
+  }
+
+  .schedule-table th {
+    background: var(--purple);
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 14px;
+    padding: 10px 16px;
+    text-align: left;
+  }
+
+  .schedule-table th:first-child { border-radius: 12px 0 0 12px; }
+  .schedule-table th:last-child { border-radius: 0 12px 12px 0; }
+
+  .schedule-table td {
+    background: white;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .schedule-table td:first-child { border-radius: 12px 0 0 12px; }
+  .schedule-table td:last-child { border-radius: 0 12px 12px 0; }
+
+  .schedule-table tr:hover td { background: #f5f3ff; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Color variants per chapter */
+  .c1 .ch-num { background: linear-gradient(135deg, #ec4899, #f97316); }
+  .c1 .ch-title h3 { color: #ec4899; }
+
+  .c2 .ch-num { background: linear-gradient(135deg, #10b981, #3b82f6); }
+  .c2 .ch-title h3 { color: #10b981; }
+
+  .c3 .ch-num { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+  .c3 .ch-title h3 { color: #7c3aed; }
+
+  .c4 .ch-num { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+  .c4 .ch-title h3 { color: #3b82f6; }
+
+  .c5 .ch-num { background: linear-gradient(135deg, #78350f, #f97316); }
+  .c5 .ch-title h3 { color: #78350f; }
+
+  @media (max-width: 600px) {
+    .chapter-header { padding: 18px 16px; }
+    .chapter-body { padding: 0 16px 20px; }
+    .lesson-row { grid-template-columns: 28px 1fr; }
+    .lesson-tags { flex-direction: row; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="grade-badge">CLASS 5 · ONLINE LESSON PLAN</div>
+  <h1>AI, ML & Robotics<br>Intelligence 🤖</h1>
+  <p>A fun, engaging & structured online learning journey for curious young minds!</p>
+</header>
+
+<div class="overview-strip">
+  <div class="ov-card"><span class="icon">📚</span><div><strong>5 Chapters</strong><span>Full Curriculum</span></div></div>
+  <div class="ov-card"><span class="icon">📅</span><div><strong>15 Lessons</strong><span>~45 min each</span></div></div>
+  <div class="ov-card"><span class="icon">🎯</span><div><strong>5 Projects</strong><span>Hands-on Fun</span></div></div>
+  <div class="ov-card"><span class="icon">📝</span><div><strong>2 Test Papers</strong><span>Mid & End Term</span></div></div>
+  <div class="ov-card"><span class="icon">🌐</span><div><strong>100% Online</strong><span>Interactive Mode</span></div></div>
+</div>
+
+<div class="container">
+
+  <!-- WEEKLY SCHEDULE -->
+  <div class="section-label">
+    <h2>📅 Suggested Weekly Schedule</h2>
+    <div class="line"></div>
+  </div>
+
+  <div style="background:white;border-radius:20px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,0.07);margin-bottom:32px;">
+    <table class="schedule-table">
+      <tr>
+        <th>Week</th>
+        <th>Chapter</th>
+        <th>Focus</th>
+        <th>Assessment</th>
+      </tr>
+      <tr>
+        <td>Week 1–2</td>
+        <td>Ch 1: Machine Learning</td>
+        <td>How AI & humans learn, types of ML</td>
+        <td>Quiz + Kahoot</td>
+      </tr>
+      <tr>
+        <td>Week 3–4</td>
+        <td>Ch 2: Neural Networks & Deep Learning</td>
+        <td>Brain-inspired models, layers, deep vs shallow</td>
+        <td>Test Paper 1</td>
+      </tr>
+      <tr>
+        <td>Week 5–6</td>
+        <td>Ch 3: Ethics of AI</td>
+        <td>Fairness, privacy, jobs, society</td>
+        <td>Discussion + Drawing</td>
+      </tr>
+      <tr>
+        <td>Week 7–8</td>
+        <td>Ch 4: Humanoid Robots</td>
+        <td>Robot types, applications, comparison</td>
+        <td>Show & Tell</td>
+      </tr>
+      <tr>
+        <td>Week 9–10</td>
+        <td>Ch 5: Robotics in Action + Projects</td>
+        <td>SDGs, AI for good, final projects</td>
+        <td>Test Paper 2 + Project</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="section-label">
+    <h2>📖 Chapter-wise Lesson Plans</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- CHAPTER 1 -->
+  <div class="chapter c1" id="ch1">
+    <div class="chapter-header" onclick="toggle('ch1')">
+      <div class="ch-num">1</div>
+      <div class="ch-title">
+        <h3>Machine Learning</h3>
+        <div class="meta">
+          <span>📄 Page 7</span><span>⏱ 3 Lessons · 135 mins</span><span>🎯 Foundational</span>
+        </div>
+      </div>
+      <button class="toggle-btn">▾</button>
+    </div>
+    <div class="chapter-body">
+      <div class="lesson-grid">
+        <div class="lesson-row">
+          <div class="lesson-num">L1</div>
+          <div class="lesson-content">
+            <h4>How Humans Learn vs How AI Learns</h4>
+            <p>Start with a relatable story — a child learning to identify a cat. Bridge to how AI does the same using data. Use a Venn diagram activity online (Jamboard / Google Slides).</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-online">🖥 Live Session</span><span class="tag tag-activity">🎨 Activity</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L2</div>
+          <div class="lesson-content">
+            <h4>What is Machine Learning? & Its Types</h4>
+            <p>Introduce Supervised, Unsupervised & Reinforcement Learning using fun analogies: teaching with flashcards, sorting LEGO by colour, training a game character.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-online">🖥 Live Session</span><span class="tag tag-quiz">📝 Kahoot Quiz</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L3</div>
+          <div class="lesson-content">
+            <h4>How AI Learns from Examples</h4>
+            <p>Show real-world examples: spam filters, photo tagging, voice assistants. Hands-on: students play a "train the AI" sorting game online (Teachable Machine by Google).</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-activity">🎨 Lab Activity</span><span class="tag tag-project">🚀 Mini Project</span></div>
+        </div>
+      </div>
+      <div class="activities-section">
+        <h4>🎮 Online Activities & Tools</h4>
+        <div class="activity-list">
+          <div class="activity-item">🧠 Google Teachable Machine</div>
+          <div class="activity-item">🗂 Jamboard Venn Diagram</div>
+          <div class="activity-item">📊 Kahoot Quiz</div>
+          <div class="activity-item">🎬 AI video (YouTube)</div>
+          <div class="activity-item">📋 Padlet reflection wall</div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <h4>🌟 Teacher Tips for Online Delivery</h4>
+        <ul>
+          <li>Use breakout rooms in Zoom/Meet for pair discussions</li>
+          <li>Show short 2-minute animated videos to retain attention</li>
+          <li>Use polls (Mentimeter) after each concept to check understanding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div class="chapter c2" id="ch2">
+    <div class="chapter-header" onclick="toggle('ch2')">
+      <div class="ch-num">2</div>
+      <div class="ch-title">
+        <h3>Neural Networks & Deep Learning</h3>
+        <div class="meta">
+          <span>📄 Page 22</span><span>⏱ 3 Lessons · 135 mins</span><span>🧠 Intermediate</span>
+        </div>
+      </div>
+      <button class="toggle-btn">▾</button>
+    </div>
+    <div class="chapter-body">
+      <div class="lesson-grid">
+        <div class="lesson-row">
+          <div class="lesson-num">L4</div>
+          <div class="lesson-content">
+            <h4>Introduction to Neural Networks</h4>
+            <p>Explain neurons using the human brain analogy. Draw a simple network on screen (input → hidden → output). Show how signals pass between layers.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-online">🖥 Live Session</span><span class="tag tag-activity">🎨 Drawing</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L5</div>
+          <div class="lesson-content">
+            <h4>Layers in Neural Networks + Deep Learning</h4>
+            <p>Use layered cake analogy for deep networks. Show visual comparison: shallow (1 layer) vs deep (many layers). Real examples: image recognition, speech-to-text.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-online">🖥 Live Session</span><span class="tag tag-quiz">📝 Exit Ticket</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L6</div>
+          <div class="lesson-content">
+            <h4>Real-Life Examples & Importance of Neural Networks</h4>
+            <p>Netflix recommendations, Google Translate, face unlock on phones. Students create a "Neural Network in my life" poster using Canva.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-project">🚀 Canva Poster</span><span class="tag tag-activity">🎨 Creative</span></div>
+        </div>
+      </div>
+      <div class="activities-section">
+        <h4>🎮 Online Activities & Tools</h4>
+        <div class="activity-list">
+          <div class="activity-item">🧩 Play with Neural Network Playground (TF)</div>
+          <div class="activity-item">🎨 Canva poster creation</div>
+          <div class="activity-item">📹 3Blue1Brown neural net video</div>
+          <div class="activity-item">📝 Google Forms exit ticket</div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <h4>🌟 Teacher Tips</h4>
+        <ul>
+          <li>Use the TensorFlow Playground (playground.tensorflow.org) — it's visual and interactive</li>
+          <li>Let students build a paper "neuron chain" at home and photograph it</li>
+          <li>Assign Test Paper 1 after this chapter</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 3 -->
+  <div class="chapter c3" id="ch3">
+    <div class="chapter-header" onclick="toggle('ch3')">
+      <div class="ch-num">3</div>
+      <div class="ch-title">
+        <h3>The Ethics of AI</h3>
+        <div class="meta">
+          <span>📄 Page 36</span><span>⏱ 3 Lessons · 135 mins</span><span>⚖️ Values-Based</span>
+        </div>
+      </div>
+      <button class="toggle-btn">▾</button>
+    </div>
+    <div class="chapter-body">
+      <div class="lesson-grid">
+        <div class="lesson-row">
+          <div class="lesson-num">L7</div>
+          <div class="lesson-content">
+            <h4>Why Ethics Matters in AI — Right & Wrong</h4>
+            <p>Tell a story: "An AI denied a loan to someone unfairly." Class debate — was it right? Introduce fairness, bias, and privacy in simple terms.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-online">🖥 Debate</span><span class="tag tag-activity">💬 Discussion</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L8</div>
+          <div class="lesson-content">
+            <h4>Fairness, Privacy & Fixing Unfair AI</h4>
+            <p>What is biased data? Examples — facial recognition errors. How do we fix it? Students suggest rules for a "Fair AI" on a shared Google Doc.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-activity">🎨 Group Work</span><span class="tag tag-quiz">📝 Google Doc</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L9</div>
+          <div class="lesson-content">
+            <h4>AI's Impact on Jobs & Society</h4>
+            <p>Will robots take all jobs? List jobs AI helps vs jobs only humans can do. Students draw or describe their dream job and how AI could assist them.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-project">🚀 Drawing Activity</span><span class="tag tag-activity">🎨 Creative</span></div>
+        </div>
+      </div>
+      <div class="activities-section">
+        <h4>🎮 Online Activities</h4>
+        <div class="activity-list">
+          <div class="activity-item">💬 Breakout room debates</div>
+          <div class="activity-item">📋 Shared Google Doc — "Fair AI Rules"</div>
+          <div class="activity-item">🎨 "Draw Your Ethical AI Robot" project</div>
+          <div class="activity-item">📊 Poll: What jobs will AI never replace?</div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <h4>🌟 Teacher Tips</h4>
+        <ul>
+          <li>Keep the debate structured — 2 mins per side, then vote using Zoom reactions</li>
+          <li>Tie this to "Draw Your Ethical AI Robot" project on page 78</li>
+          <li>Encourage parents to join the "AI & Society" discussion session</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 4 -->
+  <div class="chapter c4" id="ch4">
+    <div class="chapter-header" onclick="toggle('ch4')">
+      <div class="ch-num">4</div>
+      <div class="ch-title">
+        <h3>Exploring Humanoid Robots</h3>
+        <div class="meta">
+          <span>📄 Page 49</span><span>⏱ 3 Lessons · 135 mins</span><span>🤖 Robotics</span>
+        </div>
+      </div>
+      <button class="toggle-btn">▾</button>
+    </div>
+    <div class="chapter-body">
+      <div class="lesson-grid">
+        <div class="lesson-row">
+          <div class="lesson-num">L10</div>
+          <div class="lesson-content">
+            <h4>What is a Humanoid Robot?</h4>
+            <p>Introduce famous humanoids — Sophia, Atlas, ASIMO. Show video clips. Students compare features (2 legs, arms, face) with a human body diagram.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-online">🖥 Video + Discussion</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L11</div>
+          <div class="lesson-content">
+            <h4>Applications of Humanoids & Modern Robots</h4>
+            <p>Where are they used? Hospitals, space, manufacturing, home care. Students use Padlet to find and post one humanoid robot they discovered online.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-activity">🎨 Research Task</span><span class="tag tag-quiz">📝 Padlet</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L12</div>
+          <div class="lesson-content">
+            <h4>Humans vs Humanoid Robots — Key Differences</h4>
+            <p>T-chart comparison: emotion, creativity, learning speed, physical ability. "Would you want a robot classmate?" — live poll + short essay.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-activity">💬 Debate</span><span class="tag tag-project">🚀 Essay</span></div>
+        </div>
+      </div>
+      <div class="activities-section">
+        <h4>🎮 Online Activities</h4>
+        <div class="activity-list">
+          <div class="activity-item">🎬 Watch: Sophia robot interview</div>
+          <div class="activity-item">📌 Padlet: Find a humanoid</div>
+          <div class="activity-item">📊 Live Poll: Robot classmate?</div>
+          <div class="activity-item">✍️ Short essay (Google Classroom)</div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <h4>🌟 Teacher Tips</h4>
+        <ul>
+          <li>Use YouTube clips of Boston Dynamics robots — kids love the movement</li>
+          <li>Sophia robot's Ted Talk is great for class 5 level comprehension</li>
+          <li>"OceanOne Challenge" project from page 77 connects perfectly here</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 5 -->
+  <div class="chapter c5" id="ch5">
+    <div class="chapter-header" onclick="toggle('ch5')">
+      <div class="ch-num">5</div>
+      <div class="ch-title">
+        <h3>Robotics in Action — AI & SDGs</h3>
+        <div class="meta">
+          <span>📄 Page 62</span><span>⏱ 3 Lessons · 135 mins</span><span>🌍 Real-World Impact</span>
+        </div>
+      </div>
+      <button class="toggle-btn">▾</button>
+    </div>
+    <div class="chapter-body">
+      <div class="lesson-grid">
+        <div class="lesson-row">
+          <div class="lesson-num">L13</div>
+          <div class="lesson-content">
+            <h4>What are Sustainable Development Goals (SDGs)?</h4>
+            <p>Show the 17 UN SDGs as colourful icons. Discuss which goals affect our own community (clean water, education, health). Use a matching game online.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-online">🖥 Live Session</span><span class="tag tag-activity">🎮 Game</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L14</div>
+          <div class="lesson-content">
+            <h4>Importance of the 17 Global Goals</h4>
+            <p>Discuss 3 SDGs in depth: No Poverty, Good Health, Climate Action. How does each affect students' daily life? Group quiz using Quizizz.</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-quiz">📝 Quizizz</span><span class="tag tag-activity">💬 Group</span></div>
+        </div>
+        <div class="lesson-row">
+          <div class="lesson-num">L15</div>
+          <div class="lesson-content">
+            <h4>Benefits of AI for Sustainable Development</h4>
+            <p>AI in agriculture (crop prediction), AI in health (disease detection), AI for environment (pollution tracking). Final project: "Create Your SDGs Model."</p>
+          </div>
+          <div class="lesson-tags"><span class="tag tag-project">🚀 Final Project</span><span class="tag tag-quiz">📝 Test Paper 2</span></div>
+        </div>
+      </div>
+      <div class="activities-section">
+        <h4>🎮 Online Activities</h4>
+        <div class="activity-list">
+          <div class="activity-item">🌍 UN SDG matching game</div>
+          <div class="activity-item">📊 Quizizz SDG quiz</div>
+          <div class="activity-item">🏗 "Create Your SDGs Model" project</div>
+          <div class="activity-item">📋 Test Paper 2 on Google Forms</div>
+        </div>
+      </div>
+      <div class="tips-box">
+        <h4>🌟 Teacher Tips</h4>
+        <ul>
+          <li>Assign the "Dog finds a way through a maze" project for computational thinking</li>
+          <li>Let students present their SDG models in a virtual "Science Fair" via Zoom</li>
+          <li>Use Google Forms to conduct Test Paper 2 with auto-grading</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS SECTION -->
+  <div class="section-label">
+    <h2>🚀 Hands-On Projects</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="projects-grid" style="margin-bottom:48px;">
+    <div class="project-card">
+      <div class="emoji">🐕</div>
+      <h4>Dog Finds a Maze</h4>
+      <p>Computational thinking & algorithm design</p>
+    </div>
+    <div class="project-card">
+      <div class="emoji">🌊</div>
+      <h4>OceanOne Challenge</h4>
+      <p>Explore underwater humanoid robots</p>
+    </div>
+    <div class="project-card">
+      <div class="emoji">🤖</div>
+      <h4>Draw Your Ethical AI Robot</h4>
+      <p>Design a robot with ethical values built-in</p>
+    </div>
+    <div class="project-card">
+      <div class="emoji">📊</div>
+      <h4>AI Hierarchy Diagram</h4>
+      <p>Map AI → ML → Deep Learning → Neural Nets</p>
+    </div>
+    <div class="project-card">
+      <div class="emoji">🌍</div>
+      <h4>Create Your SDGs Model</h4>
+      <p>Show how AI can solve a global goal near you</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>🎓 Class 5 · AI, ML & Robotic Intelligence · Online Lesson Plan</p>
+  <p style="margin-top:6px;">Designed for engaging, interactive online teaching · All chapters covered · 15 lessons · 5 projects</p>
+</footer>
+
+<script>
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+  // Open first chapter by default
+  document.getElementById('ch1').classList.add('open');
+</script>
+
+</body>
+</html>

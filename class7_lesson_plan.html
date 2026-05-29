@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 7 — AI, Big Data & Smart Technologies Lesson Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo:  #4338ca;
+    --violet:  #7c3aed;
+    --emerald: #059669;
+    --amber:   #d97706;
+    --rose:    #be123c;
+    --brown:   #7c2d12;
+    --slate:   #1e293b;
+    --muted:   #64748b;
+    --bg:      #f8f7ff;
+    --card:    #ffffff;
+    --border:  #e2e8f0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--slate); }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(160deg,#1e1b4b 0%,#312e81 45%,#059669 100%);
+    padding:60px 24px 80px;
+    text-align:center;
+    clip-path:polygon(0 0,100% 0,100% 86%,50% 100%,0 86%);
+    position:relative; overflow:hidden;
+  }
+  header::after {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-conic-gradient(rgba(255,255,255,0.03) 0deg 10deg, transparent 10deg 20deg);
+    pointer-events:none;
+  }
+  .grade-chip {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(5,150,105,0.2); border:1px solid rgba(5,150,105,0.5);
+    color:#6ee7b7; font-size:11px; font-weight:800; letter-spacing:3px;
+    padding:6px 22px; border-radius:50px; margin-bottom:22px;
+    position:relative; z-index:1;
+  }
+  header h1 {
+    font-family:'Syne',sans-serif; font-size:clamp(26px,5vw,50px); font-weight:800;
+    color:#fff; line-height:1.15; margin-bottom:14px;
+    position:relative; z-index:1;
+  }
+  header h1 em { color:#6ee7b7; font-style:normal; }
+  header p { color:rgba(255,255,255,0.72); font-size:15px; font-weight:500; max-width:540px; margin:0 auto; position:relative; z-index:1; }
+
+  /* STATS */
+  .stats {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:12px;
+    max-width:1000px; margin:-32px auto 48px; padding:0 20px;
+    position:relative; z-index:10;
+  }
+  .sc {
+    background:#fff; border-radius:14px; padding:14px 20px;
+    display:flex; align-items:center; gap:10px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.10);
+    border-left:4px solid var(--indigo);
+  }
+  .sc .si { font-size:22px; }
+  .sc strong { display:block; font-size:15px; font-weight:800; }
+  .sc small { font-size:11px; color:var(--muted); font-weight:600; }
+
+  /* CONTAINER */
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+
+  /* SECTION LABEL */
+  .sl { display:flex; align-items:center; gap:14px; margin:44px 0 20px; }
+  .sl h2 { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; white-space:nowrap; }
+  .sl .line { flex:1; height:2px; background:linear-gradient(90deg,var(--indigo),transparent); border-radius:4px; }
+
+  /* PROGRESSION BANNER */
+  .prog-banner {
+    background:linear-gradient(135deg,#1e1b4b,#312e81);
+    border-radius:20px; padding:28px 32px; margin-bottom:44px;
+    display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center;
+  }
+  .prog-banner h3 { font-family:'Syne',sans-serif; font-size:17px; color:#fff; margin-bottom:12px; }
+  .prog-pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .pp { background:rgba(5,150,105,0.2); border:1px solid rgba(5,150,105,0.4); color:#6ee7b7; font-size:11px; font-weight:700; padding:4px 13px; border-radius:20px; }
+  .prog-num { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); border-radius:14px; padding:16px 24px; text-align:center; min-width:140px; }
+  .prog-num .big { font-family:'Syne',sans-serif; font-size:38px; font-weight:800; color:#6ee7b7; }
+  .prog-num p { font-size:11px; color:rgba(255,255,255,0.55); font-weight:600; margin-top:4px; }
+
+  /* WEEK STRIP */
+  .wstrip { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-bottom:40px; }
+  .wc { background:#fff; border-radius:14px; padding:16px 12px; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,0.06); border-top:3px solid var(--indigo); transition:transform 0.2s; }
+  .wc:hover { transform:translateY(-4px); }
+  .wc .wi { font-size:26px; margin-bottom:7px; }
+  .wc .wn { font-family:'Syne',sans-serif; font-size:12px; font-weight:800; margin-bottom:5px; }
+  .wc .wd { font-size:11px; color:var(--muted); font-weight:600; line-height:1.4; }
+
+  /* CHAPTER */
+  .chapter { background:#fff; border-radius:22px; margin-bottom:22px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.06); border:1.5px solid var(--border); transition:box-shadow 0.2s; }
+  .chapter:hover { box-shadow:0 8px 36px rgba(0,0,0,0.10); }
+  .ch-head { padding:22px 26px; display:flex; align-items:center; gap:16px; cursor:pointer; }
+  .cn { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:#fff; flex-shrink:0; }
+  .ci { flex:1; }
+  .ci h3 { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; margin-bottom:6px; }
+  .ci .meta { display:flex; gap:7px; flex-wrap:wrap; }
+  .badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; background:#f1f5f9; color:var(--muted); }
+  .tog { width:36px; height:36px; border-radius:50%; border:2px solid var(--border); background:#fff; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.3s; flex-shrink:0; }
+  .chapter.open .tog { transform:rotate(180deg); }
+  .ch-body { display:none; padding:4px 26px 26px; animation:fd 0.3s ease; }
+  .chapter.open .ch-body { display:block; }
+  @keyframes fd { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+
+  /* LESSON */
+  .lessons { display:grid; gap:10px; margin-bottom:18px; }
+  .lesson { display:grid; grid-template-columns:40px 1fr; gap:12px; align-items:start; background:#f8fafc; border-radius:14px; padding:14px 16px; border-left:4px solid transparent; transition:all 0.2s; }
+  .lesson:hover { background:#eef2ff; border-left-color:var(--indigo); }
+  .ln { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:#fff; flex-shrink:0; }
+  .lc h4 { font-size:14px; font-weight:800; margin-bottom:4px; }
+  .lc p { font-size:12px; color:var(--muted); font-weight:500; line-height:1.6; }
+  .ltags { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .lt { font-size:10px; font-weight:700; padding:2px 9px; border-radius:20px; }
+  .t-concept { background:#e0e7ff; color:#3730a3; }
+  .t-scratch  { background:#d1fae5; color:#065f46; }
+  .t-data     { background:#fef3c7; color:#92400e; }
+  .t-debate   { background:#fce7f3; color:#9d174d; }
+  .t-project  { background:#ffedd5; color:#9a3412; }
+  .t-quiz     { background:#f0fdf4; color:#14532d; }
+  .t-lab      { background:#ede9fe; color:#5b21b6; }
+  .t-ar       { background:#ecfdf5; color:#065f46; }
+
+  /* INFO ROW */
+  .irow { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media(max-width:600px){ .irow{grid-template-columns:1fr;} }
+  .ibox { border-radius:14px; padding:16px 18px; }
+  .ibox h4 { font-family:'Syne',sans-serif; font-size:13px; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+  .ibox ul { list-style:none; }
+  .ibox ul li { font-size:12px; font-weight:600; padding:4px 0; border-bottom:1px solid rgba(0,0,0,0.05); display:flex; align-items:flex-start; gap:7px; color:var(--slate); }
+  .ibox ul li:last-child { border:none; }
+  .box-t { background:#f0fdf4; border:1.5px solid #bbf7d0; }
+  .box-t h4 { color:#15803d; }
+  .box-t ul li::before { content:'🔧'; font-size:12px; flex-shrink:0; }
+  .box-tip { background:#fffbeb; border:1.5px solid #fde68a; }
+  .box-tip h4 { color:#b45309; }
+  .box-tip ul li::before { content:'💡'; font-size:12px; flex-shrink:0; }
+
+  /* FLOW STRIP */
+  .flow { background:linear-gradient(135deg,#f0fdf4,#ecfdf5); border:1.5px solid #a7f3d0; border-radius:16px; padding:16px 20px; margin-bottom:18px; }
+  .flow h4 { font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:#059669; margin-bottom:10px; }
+  .fsteps { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .fs { background:#fff; border-radius:10px; padding:7px 14px; font-size:12px; font-weight:700; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+  .arr { color:#059669; font-weight:900; font-size:16px; }
+
+  /* PROJ GRID */
+  .pgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:14px; margin-top:12px; margin-bottom:40px; }
+  .pc { background:#fff; border-radius:18px; padding:20px 14px; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,0.07); border:2px solid transparent; transition:all 0.2s; }
+  .pc:hover { border-color:var(--indigo); transform:translateY(-3px); }
+  .pc .pi { font-size:32px; margin-bottom:10px; }
+  .pc h4 { font-size:12px; font-weight:800; margin-bottom:5px; }
+  .pc p { font-size:11px; color:var(--muted); font-weight:600; }
+  .pc .ptag { font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; background:#eef2ff; color:#4338ca; margin-top:8px; display:inline-block; }
+
+  /* ASSESS */
+  .agrid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:12px; margin-bottom:48px; }
+  @media(max-width:600px){ .agrid{grid-template-columns:1fr 1fr;} }
+  .ac { background:#fff; border-radius:14px; padding:18px 16px; box-shadow:0 4px 14px rgba(0,0,0,0.06); border-top:3px solid var(--indigo); }
+  .ac h4 { font-family:'Syne',sans-serif; font-size:13px; font-weight:800; margin-bottom:10px; }
+  .ac ul { list-style:none; }
+  .ac ul li { font-size:11px; font-weight:600; color:var(--muted); padding:3px 0; display:flex; gap:6px; }
+  .ac ul li::before { content:'✓'; color:var(--indigo); font-weight:900; }
+
+  /* CHAPTER COLORS */
+  .c1 .cn{background:linear-gradient(135deg,#ec4899,#f97316);} .c1 .ci h3{color:#be123c;} .c1 .ln{background:#be123c;} .c1 .lesson:hover{background:#fff1f2;border-left-color:#be123c;}
+  .c2 .cn{background:linear-gradient(135deg,#059669,#0d9488);} .c2 .ci h3{color:#059669;} .c2 .ln{background:#059669;} .c2 .lesson:hover{background:#f0fdf4;border-left-color:#059669;}
+  .c3 .cn{background:linear-gradient(135deg,#7c3aed,#a855f7);} .c3 .ci h3{color:#7c3aed;} .c3 .ln{background:#7c3aed;} .c3 .lesson:hover{background:#faf5ff;border-left-color:#7c3aed;}
+  .c4 .cn{background:linear-gradient(135deg,#0d9488,#2563eb);} .c4 .ci h3{color:#0d9488;} .c4 .ln{background:#0d9488;} .c4 .lesson:hover{background:#f0fdfa;border-left-color:#0d9488;}
+  .c5 .cn{background:linear-gradient(135deg,#78350f,#d97706);} .c5 .ci h3{color:#7c2d12;} .c5 .ln{background:#7c2d12;} .c5 .lesson:hover{background:#fff7ed;border-left-color:#7c2d12;}
+  .c6 .cn{background:linear-gradient(135deg,#4338ca,#7c3aed);} .c6 .ci h3{color:#4338ca;} .c6 .ln{background:#4338ca;} .c6 .lesson:hover{background:#eef2ff;border-left-color:#4338ca;}
+
+  footer { text-align:center; padding:40px 20px; color:var(--muted); font-size:13px; font-weight:600; }
+  @media(max-width:600px){ .prog-banner{grid-template-columns:1fr;} .ch-head{padding:16px;} .ch-body{padding:4px 16px 20px;} .wstrip{grid-template-columns:repeat(2,1fr);} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="grade-chip">🚀 CLASS 7 · ONLINE LESSON PLAN · BIG DATA & AI DOMAINS</div>
+  <h1>Big Data, AI Domains,<br><em>Scratch AI & AR/VR</em> 🌐</h1>
+  <p>From Big Data fundamentals to AI in every field, advanced Scratch extensions, Robotics ML, and immersive AR/VR/XR technologies.</p>
+</header>
+
+<div class="stats">
+  <div class="sc"><span class="si">📚</span><div><strong>6 Chapters</strong><small>Full Curriculum</small></div></div>
+  <div class="sc"><span class="si">📅</span><div><strong>20 Lessons</strong><small>~45 min each</small></div></div>
+  <div class="sc"><span class="si">💻</span><div><strong>Advanced Scratch</strong><small>TTS + Translate AI</small></div></div>
+  <div class="sc"><span class="si">📊</span><div><strong>Big Data & CV</strong><small>NLP & Data Science</small></div></div>
+  <div class="sc"><span class="si">🥽</span><div><strong>AR / VR / XR</strong><small>Immersive Tech</small></div></div>
+  <div class="sc"><span class="si">🎯</span><div><strong>7 Projects</strong><small>Hands-on Learning</small></div></div>
+</div>
+
+<div class="wrap">
+
+  <!-- PROGRESSION -->
+  <div class="prog-banner">
+    <div>
+      <h3>📈 Class 7 Progression — Building on Class 5 & 6</h3>
+      <div class="prog-pills">
+        <span class="pp">Class 5: AI basics, ML types, Ethics, Robots</span>
+        <span class="pp">Class 6: Neural Networks, Scratch basics, AIoT, Myths</span>
+        <span class="pp">Class 7 NEW → Big Data, AI Domains, NLP, CV, AR/VR, Advanced Scratch</span>
+        <span class="pp">70% Practical · 20% Discussion · 10% Theory</span>
+        <span class="pp">Explain → Demo → Practice → Project</span>
+      </div>
+    </div>
+    <div class="prog-num">
+      <div class="big">7+</div>
+      <p>Real-world AI<br>Applications</p>
+    </div>
+  </div>
+
+  <!-- WEEKLY SCHEDULE -->
+  <div class="sl"><h2>📅 Daily Teaching Structure</h2><div class="line"></div></div>
+  <div class="wstrip">
+    <div class="wc"><div class="wi">📖</div><div class="wn">Day 1</div><div class="wd">Concept + Real-life Examples + Visual Demo</div></div>
+    <div class="wc"><div class="wi">🎬</div><div class="wn">Day 2</div><div class="wd">Case Studies + Video Clips + Group Discussion</div></div>
+    <div class="wc"><div class="wi">💻</div><div class="wn">Day 3</div><div class="wd">Scratch / Data Lab / AI Tool Practical</div></div>
+    <div class="wc"><div class="wi">🚀</div><div class="wn">Day 4</div><div class="wd">Project Work + Peer Collaboration + Presentation</div></div>
+    <div class="wc"><div class="wi">📝</div><div class="wn">Day 5</div><div class="wd">Quiz + Viva + Revision + Feedback + Next Preview</div></div>
+  </div>
+
+  <!-- 14-WEEK TIMELINE -->
+  <div class="sl"><h2>🗓 14-Week Delivery Timeline</h2><div class="line"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-bottom:40px;">
+    <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-left:4px solid #be123c;"><div style="font-size:11px;font-weight:800;color:#be123c;margin-bottom:6px;">Week 1–3</div><div style="font-size:13px;font-weight:800;">Ch 1: Big Data</div><div style="font-size:10px;color:var(--muted);margin-top:4px;">Big Data Quest Project</div></div>
+    <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-left:4px solid #059669;"><div style="font-size:11px;font-weight:800;color:#059669;margin-bottom:6px;">Week 4–5</div><div style="font-size:13px;font-weight:800;">Ch 2: AI Domains</div><div style="font-size:10px;color:var(--muted);margin-top:4px;">NLP, CV, Speech, Data Science</div></div>
+    <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-left:4px solid #7c3aed;"><div style="font-size:11px;font-weight:800;color:#7c3aed;margin-bottom:6px;">Week 6–7</div><div style="font-size:13px;font-weight:800;">Ch 3: AI in Fields</div><div style="font-size:10px;color:var(--muted);margin-top:4px;">📝 Test Paper 1 · Wk 7</div></div>
+    <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-left:4px solid #0d9488;"><div style="font-size:11px;font-weight:800;color:#0d9488;margin-bottom:6px;">Week 8–9</div><div style="font-size:13px;font-weight:800;">Ch 4: Scratch AI</div><div style="font-size:10px;color:var(--muted);margin-top:4px;">TTS · Translate · Variables</div></div>
+    <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-left:4px solid #7c2d12;"><div style="font-size:11px;font-weight:800;color:#7c2d12;margin-bottom:6px;">Week 10–11</div><div style="font-size:13px;font-weight:800;">Ch 5: Robotics ML</div><div style="font-size:10px;color:var(--muted);margin-top:4px;">Future Trends · Ethics</div></div>
+    <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,0.07);border-left:4px solid #4338ca;"><div style="font-size:11px;font-weight:800;color:#4338ca;margin-bottom:6px;">Week 12–14</div><div style="font-size:13px;font-weight:800;">Ch 6: AR/VR/XR</div><div style="font-size:10px;color:var(--muted);margin-top:4px;">📝 Test Paper 2 · Wk 14</div></div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="sl"><h2>📖 Chapter-wise Lesson Plans</h2><div class="line"></div></div>
+
+  <!-- CH 1 -->
+  <div class="chapter c1 open" id="ch1">
+    <div class="ch-head" onclick="toggle('ch1')">
+      <div class="cn">1</div>
+      <div class="ci">
+        <h3>Understanding Big Data</h3>
+        <div class="meta">
+          <span class="badge">📄 Page 7</span><span class="badge">⏱ 4 Lessons</span>
+          <span class="badge">📊 Data Science Intro</span><span class="badge">🌐 Real-World Data</span>
+        </div>
+      </div>
+      <button class="tog">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="flow">
+        <h4>🔄 Lesson Flow</h4>
+        <div class="fsteps">
+          <div class="fs">📖 What is Data?</div><span class="arr">→</span>
+          <div class="fs">📊 Types & Importance</div><span class="arr">→</span>
+          <div class="fs">⚙️ Processing & Quality</div><span class="arr">→</span>
+          <div class="fs">🤖 How AI Uses It</div><span class="arr">→</span>
+          <div class="fs">🚀 Big Data Quest Project</div>
+        </div>
+      </div>
+      <div class="lessons">
+        <div class="lesson">
+          <div class="ln">L1</div>
+          <div class="lc">
+            <h4>Intro to Big Data — What is Data? Data vs Big Data</h4>
+            <p>Start with the question: "How many WhatsApp messages are sent per day?" (100 billion!). That's Big Data. Introduce the 3 Vs: Volume (huge amount), Velocity (generated fast), Variety (text, video, images, location). Compare regular data (school attendance list) vs Big Data (every click on YouTube). Students list 5 types of data they generate daily.</p>
+            <div class="ltags"><span class="lt t-concept">📖 Concept</span><span class="lt t-data">📊 3Vs Activity</span><span class="lt t-quiz">📊 Mentimeter Poll</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L2</div>
+          <div class="lc">
+            <h4>Types of Big Data + Importance + How AI Uses Big Data</h4>
+            <p>Structured (spreadsheets), Semi-structured (emails, JSON), Unstructured (videos, social media posts). Why it matters: businesses, healthcare, government. AI uses Big Data to train models — more data = smarter AI. Example: How Spotify learns your taste from millions of plays. Students map a data journey from their own device to an AI system.</p>
+            <div class="ltags"><span class="lt t-concept">📖 Concept</span><span class="lt t-lab">🗺 Data Journey Map</span><span class="lt t-quiz">📝 Kahoot Quiz</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L3</div>
+          <div class="lc">
+            <h4>Big Data Processing + Importance of Data Quality</h4>
+            <p>How is Big Data processed? Introduce MapReduce concept with a simple analogy: counting votes in an election — divide the work, count separately, combine. Good data vs bad data — "garbage in, garbage out." Real case: biased AI trained on bad data. Discuss data cleaning. Activity: students spot errors in a sample dataset on Google Sheets.</p>
+            <div class="ltags"><span class="lt t-data">📊 Sheets Activity</span><span class="lt t-lab">🔬 Data Cleaning</span><span class="lt t-debate">💬 Discussion</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L4</div>
+          <div class="lc">
+            <h4>Challenges of Big Data + Big Data Quest Project (pg 102)</h4>
+            <p>Challenges: storage costs, privacy, security, processing speed. Digital Footprint discussion — what data do YOU leave online? "My Digital Footprint" project introduction (pg 104). Full project session: "Big Data Quest" (pg 102) — students research how one company (Amazon, Netflix, or Google) uses Big Data and present in 2 minutes on Zoom.</p>
+            <div class="ltags"><span class="lt t-project">🚀 Big Data Quest (pg 102)</span><span class="lt t-debate">💬 Privacy Talk</span><span class="lt t-quiz">📝 Exit Ticket</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="irow">
+        <div class="ibox box-t">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>Google Sheets — sample dataset activity</li>
+            <li>Padlet — "Data I generate today"</li>
+            <li>Kahoot — Big Data quiz</li>
+            <li>Canva — Big Data Quest presentation</li>
+            <li>Worldometers.info — live data visualization</li>
+          </ul>
+        </div>
+        <div class="ibox box-tip">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Open with live Worldometers — shows real-time internet data being generated — always impresses students</li>
+            <li>Google Sheets "find the error" activity — share a pre-made sheet with 5 deliberate mistakes</li>
+            <li>Connect "My Digital Footprint" (pg 104) to challenges lesson — assign as homework</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 2 -->
+  <div class="chapter c2" id="ch2">
+    <div class="ch-head" onclick="toggle('ch2')">
+      <div class="cn">2</div>
+      <div class="ci">
+        <h3>AI Domains</h3>
+        <div class="meta">
+          <span class="badge">📄 Page 21</span><span class="badge">⏱ 3 Lessons</span>
+          <span class="badge">🧠 Data Science, CV, NLP</span><span class="badge">🎙 Speech Recognition</span>
+        </div>
+      </div>
+      <button class="tog">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="ln">L5</div>
+          <div class="lc">
+            <h4>Domains of AI + Data Science + Computer Vision (CV)</h4>
+            <p>Map the AI landscape: AI → ML → Deep Learning → Data Science, CV, NLP, Robotics, Speech. Data Science = making sense of Big Data (charts, patterns, decisions). Computer Vision = AI that "sees." Demo: Google Lens identifying objects live. How self-driving cars use CV. Students take a photo of any object — Google Lens identifies it.</p>
+            <div class="ltags"><span class="lt t-concept">📖 AI Map Diagram</span><span class="lt t-lab">🔬 Google Lens Demo</span><span class="lt t-quiz">📊 Live Poll</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L6</div>
+          <div class="lc">
+            <h4>Natural Language Processing (NLP) + Speech Recognition</h4>
+            <p>NLP = AI understanding human language. How does Google Translate work? How does ChatGPT "understand" questions? Speech Recognition: voice → text → meaning → response. Demo: Google's speech-to-text live. Students speak a sentence and watch it transcribe. Discuss: why does AI sometimes misunderstand accents? (training data bias).</p>
+            <div class="ltags"><span class="lt t-lab">🎙 Speech-to-Text Demo</span><span class="lt t-debate">💬 Bias Discussion</span><span class="lt t-quiz">📝 NLP Quiz</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L7</div>
+          <div class="lc">
+            <h4>Robotics as AI Domain + Applications of All AI Domains</h4>
+            <p>Robotics = AI domain where intelligence controls physical machines. Map all 6 domains to real-world applications in a collaborative Jamboard. Team activity: each group picks one AI domain and finds 3 applications in healthcare, agriculture, education. Groups present in 90 seconds each. Connect to next chapter — AI in different fields.</p>
+            <div class="ltags"><span class="lt t-lab">🗺 Jamboard Mapping</span><span class="lt t-debate">🎤 Group Presentations</span><span class="lt t-project">🚀 Domain Application Chart</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="irow">
+        <div class="ibox box-t">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>Google Lens (live CV demo)</li>
+            <li>Google Speech-to-Text (dictation demo)</li>
+            <li>Google Translate (NLP demo)</li>
+            <li>Jamboard — AI domain mapping activity</li>
+            <li>Kahoot — "Which AI domain does this?" quiz</li>
+          </ul>
+        </div>
+        <div class="ibox box-tip">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Google Lens object identification is magical for students — do it live on screen</li>
+            <li>Speech recognition bias discussion is powerful — have students try different accents</li>
+            <li>"Which AI domain?" rapid-fire Kahoot is a great end-of-chapter activity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 3 -->
+  <div class="chapter c3" id="ch3">
+    <div class="ch-head" onclick="toggle('ch3')">
+      <div class="cn">3</div>
+      <div class="ci">
+        <h3>AI in Different Fields</h3>
+        <div class="meta">
+          <span class="badge">📄 Page 36</span><span class="badge">⏱ 3 Lessons</span>
+          <span class="badge">🏥 Medicine, Finance, Edu</span><span class="badge">🌾 Agriculture, Military</span>
+          <span class="badge">📝 Test Paper 1 after</span>
+        </div>
+      </div>
+      <button class="tog">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="ln">L8</div>
+          <div class="lc">
+            <h4>AI in Medicine + AI in Finance</h4>
+            <p>Medicine: AI detecting cancer in X-rays (faster & more accurate than doctors in some cases), drug discovery, robotic surgery, patient monitoring. Finance: fraud detection (how your bank knows a transaction is suspicious), stock prediction, credit scoring. Real case: AI detected COVID patterns early. Students debate: "Would you trust an AI doctor?" — 3 mins structured.</p>
+            <div class="ltags"><span class="lt t-concept">📖 Case Studies</span><span class="lt t-debate">💬 AI Doctor Debate</span><span class="lt t-quiz">📊 Reaction Poll</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L9</div>
+          <div class="lc">
+            <h4>AI in Education + AI in Agriculture</h4>
+            <p>Education: personalized learning platforms (Khan Academy AI), automated grading, smart tutors. Agriculture: drone crop monitoring, soil sensors, AI weather prediction for farmers, pest detection using CV. Particularly relevant for J&K students — discuss how AI can help local farming (apple orchards, saffron cultivation). Students suggest one AI solution for local agriculture.</p>
+            <div class="ltags"><span class="lt t-debate">💬 Local AI Discussion</span><span class="lt t-lab">🌾 Agriculture AI Ideas</span><span class="lt t-project">🚀 Community AI Solution</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L10</div>
+          <div class="lc">
+            <h4>AI in Traffic, Military & Cybersecurity + Test Paper 1</h4>
+            <p>Smart traffic lights (adapting to real-time congestion), surveillance systems, military drones, cybersecurity AI (detecting hacks in milliseconds). Discussion: Ethics of military AI — should autonomous weapons exist? "My Digital Footprint" project (pg 104) debrief. Full chapter recap. Test Paper 1 (pg 51) via Google Forms with 35-minute timer.</p>
+            <div class="ltags"><span class="lt t-debate">💬 Ethics Debate</span><span class="lt t-project">🚀 Digital Footprint (pg 104)</span><span class="lt t-quiz">📝 Test Paper 1 (pg 51)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="irow">
+        <div class="ibox box-t">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>Google Forms — Test Paper 1 (pg 51, timed)</li>
+            <li>YouTube: "AI in agriculture" 3-min clip</li>
+            <li>Padlet — "AI solution for my community"</li>
+            <li>Mentimeter — debate voting</li>
+          </ul>
+        </div>
+        <div class="ibox box-tip">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Localise agriculture lesson — apple orchards + saffron in J&K are perfect examples for your students</li>
+            <li>"Would you trust an AI doctor?" generates strong opinions — great for building communication skills</li>
+            <li>Run Test Paper 1 (pg 51) on Google Forms with auto-grade + timer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 4 -->
+  <div class="chapter c4" id="ch4">
+    <div class="ch-head" onclick="toggle('ch4')">
+      <div class="cn">4</div>
+      <div class="ci">
+        <h3>Coding Logic & AI Through Scratch</h3>
+        <div class="meta">
+          <span class="badge">📄 Page 53</span><span class="badge">⏱ 4 Lessons · ADVANCED CODING</span>
+          <span class="badge">💻 Variables & Decisions</span><span class="badge">🎙 Text-to-Speech AI</span>
+          <span class="badge">🌍 Translate Extension</span>
+        </div>
+      </div>
+      <button class="tog">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="ln">L11</div>
+          <div class="lc">
+            <h4>Variables in Scratch — Making Games Smart with Data</h4>
+            <p>What is a variable? (A box that stores information.) Create: name variable, score variable, lives variable. Build a simple quiz game that stores score. Connect to AI: AI also uses variables to store learning progress. Students build a "Score Tracker Game" — ball catches points every time it touches an object.</p>
+            <div class="ltags"><span class="lt t-scratch">💻 Scratch Lab 1 — Variables</span><span class="lt t-project">🚀 Score Tracker Game</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L12</div>
+          <div class="lc">
+            <h4>Making Decisions (If/Else) + Reiteration (Loops)</h4>
+            <p>If/Else = AI decision logic. Build: "If touching red → lose a life, else → keep going." Connect: how AI chatbots decide what to say. Reiteration: loops for animation and repeated actions. Infinite loops for games that keep running. Build a "Catch the Falling Object" game using conditions + loops.</p>
+            <div class="ltags"><span class="lt t-scratch">💻 Scratch Lab 2 — Decisions</span><span class="lt t-project">🚀 Catch Game Project</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L13</div>
+          <div class="lc">
+            <h4>Explore AI Through Text-to-Speech Extension</h4>
+            <p>Enable TTS extension in Scratch — make your sprites talk! Choose voice (alto, tenor, giant, kitten). Build an interactive AI tutor character that speaks lesson content. Connect to how Siri, Google Assistant, and screen readers work — all use TTS. Students build a "Talking AI Robot" sprite that introduces itself and asks a question.</p>
+            <div class="ltags"><span class="lt t-scratch">💻 Scratch Lab 3 — TTS</span><span class="lt t-lab">🎙 AI Voice Demo</span><span class="lt t-project">🚀 Talking AI Robot</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L14</div>
+          <div class="lc">
+            <h4>Explore AI Through the Translate Extension + Animate a Story Project</h4>
+            <p>Enable Translate extension — sprites can speak in ANY language. Build a multilingual AI assistant — student types in Hindi, sprite responds in English. How does this work? Real-time NLP + translation AI. Final project: "Animate a Story in Scratch" (pg 105) — complete animated story with speaking characters, translation, score, and loops.</p>
+            <div class="ltags"><span class="lt t-scratch">💻 Scratch Lab 4 — Translate AI</span><span class="lt t-project">🚀 Animate a Story (pg 105)</span><span class="lt t-quiz">📝 Project Showcase</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="irow">
+        <div class="ibox box-t">
+          <h4>🔧 Tools for Scratch Chapter</h4>
+          <ul>
+            <li>scratch.mit.edu — Text to Speech extension</li>
+            <li>scratch.mit.edu — Translate extension</li>
+            <li>Google Classroom — submit project links</li>
+            <li>Zoom screen share — live coding sessions</li>
+            <li>Scratch offline editor — low-bandwidth backup</li>
+          </ul>
+        </div>
+        <div class="ibox box-tip">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Always enable extensions BEFORE class — show students step by step in first 5 mins</li>
+            <li>TTS + Translate combo creates a multilingual AI tutor — incredibly motivating</li>
+            <li>"Animate a Story" (pg 105) is the capstone — give 2 sessions minimum</li>
+            <li>Host a mini Scratch showcase — students share screens and walk through their stories</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 5 -->
+  <div class="chapter c5" id="ch5">
+    <div class="ch-head" onclick="toggle('ch5')">
+      <div class="cn">5</div>
+      <div class="ci">
+        <h3>More on Robotics</h3>
+        <div class="meta">
+          <span class="badge">📄 Page 68</span><span class="badge">⏱ 3 Lessons</span>
+          <span class="badge">🤖 ML-Powered Robots</span><span class="badge">🌌 Exploration Robots</span>
+          <span class="badge">⚖️ Ethics & Future Trends</span>
+        </div>
+      </div>
+      <button class="tog">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="ln">L15</div>
+          <div class="lc">
+            <h4>Robotics + How Machine Learning Powers Modern Robots</h4>
+            <p>Review robotics from Class 6. New focus: ML-powered robots that learn from experience. How does a robot arm in a factory improve over time without reprogramming? Boston Dynamics' Atlas learning to balance. Connect ML training loop to robot improvement. Build-a-Board Game: "Dog & Bone" (pg 103) — program a dog robot to find its bone using logic.</p>
+            <div class="ltags"><span class="lt t-concept">📖 ML + Robots</span><span class="lt t-project">🚀 Dog & Bone Game (pg 103)</span><span class="lt t-lab">🎬 Boston Dynamics Video</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L16</div>
+          <div class="lc">
+            <h4>Popular Exploration Robots — Space, Ocean & Disaster</h4>
+            <p>Mars rovers (Perseverance, Curiosity) — how does AI help a robot on Mars when communication takes 20 minutes? OceanOne underwater robot. Disaster rescue robots. Students research one exploration robot — where it goes, what AI it uses, what it has discovered. Post findings on a shared Padlet "Robots Explore the World."</p>
+            <div class="ltags"><span class="lt t-lab">🔍 Robot Research</span><span class="lt t-project">📌 Padlet Showcase</span><span class="lt t-quiz">📊 Quick Quiz</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L17</div>
+          <div class="lc">
+            <h4>Ethics & Challenges in AI Robotics + Future Trends + World of Robots Project</h4>
+            <p>Ethical challenges: autonomous weapons, job replacement, robot rights, privacy. Technical challenges: battery life, AI decision errors, cost. Future trends: soft robots, swarm robots, nano-robots, robot companions. "World of Robots" project (pg 107): students create a future newspaper front page about a robot event in 2040 using Canva.</p>
+            <div class="ltags"><span class="lt t-debate">💬 Ethics Debate</span><span class="lt t-project">🚀 World of Robots (pg 107)</span><span class="lt t-lab">🗞 Future Newspaper</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="irow">
+        <div class="ibox box-t">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>YouTube: NASA Perseverance rover clips</li>
+            <li>Padlet — "Robots Explore the World"</li>
+            <li>Canva — "World of Robots" newspaper project</li>
+            <li>Tinkercad — robot 3D model (optional)</li>
+          </ul>
+        </div>
+        <div class="ibox box-tip">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>"Dog & Bone" board game (pg 103) is excellent for computational thinking — play it physically or on screen</li>
+            <li>Mars rover communication delay (20 mins!) sparks real curiosity about autonomous AI</li>
+            <li>Canva newspaper project is highly creative — make it a homework assignment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 6 -->
+  <div class="chapter c6" id="ch6">
+    <div class="ch-head" onclick="toggle('ch6')">
+      <div class="cn">6</div>
+      <div class="ci">
+        <h3>AI-Enhanced Immersive & Smart Technologies</h3>
+        <div class="meta">
+          <span class="badge">📄 Page 82</span><span class="badge">⏱ 3 Lessons</span>
+          <span class="badge">🥽 AR / VR / MR / XR</span>
+          <span class="badge">🖨 3D Printing</span><span class="badge">♻️ Smart Waste</span>
+          <span class="badge">📝 Test Paper 2</span>
+        </div>
+      </div>
+      <button class="tog">▾</button>
+    </div>
+    <div class="ch-body">
+      <div class="lessons">
+        <div class="lesson">
+          <div class="ln">L18</div>
+          <div class="lc">
+            <h4>AR, VR, MR & XR — The Reality Spectrum</h4>
+            <p>Reality Spectrum: Real World → AR → MR → VR → XR (umbrella). AR: adds digital to real (Pokémon Go, Snapchat filters, Google Maps AR navigation). VR: full immersion (VR headsets, virtual classrooms). MR: anchors digital objects to real space (HoloLens). XR: the all-encompassing term. Use a comparison chart. Students try AR — Google's 3D animals in Search (view a tiger in your room via phone camera).</p>
+            <div class="ltags"><span class="lt t-ar">🥽 AR Demo — Google 3D Animals</span><span class="lt t-concept">📖 Reality Spectrum Chart</span><span class="lt t-quiz">📊 "Which reality?" Quiz</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L19</div>
+          <div class="lc">
+            <h4>AI Superpowers Behind AR/VR + Comparing Immersive Realities + 3D Scanning & Printing</h4>
+            <p>How AI makes AR/VR smart: object recognition (CV), natural interaction (NLP), environment mapping, motion tracking. Compare the 4 realities in a T-chart. 3D Scanning: how a phone camera creates a 3D model. 3D Printing: from digital model to physical object. Future: medical 3D printing of organs. "AR Smart Future Park" project intro (pg 108) — design an AR-enhanced park.</p>
+            <div class="ltags"><span class="lt t-concept">📖 AI Behind XR</span><span class="lt t-lab">🖨 3D Printing Video</span><span class="lt t-project">🚀 AR Future Park (pg 108)</span></div>
+          </div>
+        </div>
+        <div class="lesson">
+          <div class="ln">L20</div>
+          <div class="lc">
+            <h4>Smart Waste Management + Final Projects + Test Paper 2</h4>
+            <p>AI-powered waste sorting (CV identifies recyclables), smart bins that signal when full, waste reduction algorithms. Connect SDGs — clean cities, sustainability. Final: AR Smart Future Park project presentations. Full curriculum recap — students share one thing they'll remember from each chapter. Test Paper 2 (pg 100) via Google Forms with timer.</p>
+            <div class="ltags"><span class="lt t-debate">💬 SDG + Sustainability Link</span><span class="lt t-project">🚀 AR Park Presentations</span><span class="lt t-quiz">📝 Test Paper 2 (pg 100)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="irow">
+        <div class="ibox box-t">
+          <h4>🔧 Online Tools</h4>
+          <ul>
+            <li>Google Search 3D Animals — live AR demo</li>
+            <li>Canva — AR Smart Future Park poster</li>
+            <li>Google Forms — Test Paper 2 (pg 100)</li>
+            <li>YouTube — 3D printing process video</li>
+            <li>Sketchfab — view 3D models in browser</li>
+          </ul>
+        </div>
+        <div class="ibox box-tip">
+          <h4>💡 Teacher Tips</h4>
+          <ul>
+            <li>Google 3D Animals AR demo is the BEST opener — type "tiger" in Google Search on mobile, click "View in 3D"</li>
+            <li>"AR Smart Future Park" (pg 108) — have students design on Canva or draw and scan</li>
+            <li>Smart waste management connects beautifully to SDG 11 (Sustainable Cities)</li>
+            <li>Conduct Test Paper 2 on Google Forms — set 40-min auto-close timer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="sl"><h2>🚀 All 7 Book Projects — Mapped</h2><div class="line"></div></div>
+  <div class="pgrid">
+    <div class="pc"><div class="pi">📊</div><h4>Big Data Quest</h4><p>Research how a company uses Big Data</p><span class="ptag">Ch 1 · pg 102</span></div>
+    <div class="pc"><div class="pi">🐕</div><h4>Dog & Bone Board Game</h4><p>Logic game: program a robot dog's path</p><span class="ptag">Ch 5 · pg 103</span></div>
+    <div class="pc"><div class="pi">👣</div><h4>My Digital Footprint</h4><p>Map personal data trail + privacy risks</p><span class="ptag">Ch 1 · pg 104</span></div>
+    <div class="pc"><div class="pi">🎭</div><h4>Animate a Story in Scratch</h4><p>Full story with TTS + Translate + loops</p><span class="ptag">Ch 4 · pg 105</span></div>
+    <div class="pc"><div class="pi">🤖</div><h4>World of Robots</h4><p>Future newspaper front page — 2040</p><span class="ptag">Ch 5 · pg 107</span></div>
+    <div class="pc"><div class="pi">🌳</div><h4>AR Smart Future Park</h4><p>Design an AR-enhanced community park</p><span class="ptag">Ch 6 · pg 108</span></div>
+    <div class="pc"><div class="pi">📋</div><h4>Domains Application Chart</h4><p>Map 6 AI domains to real applications</p><span class="ptag">Ch 2 · Bonus</span></div>
+  </div>
+
+  <!-- ASSESSMENT -->
+  <div class="sl"><h2>📝 Assessment Structure</h2><div class="line"></div></div>
+  <div class="agrid">
+    <div class="ac"><h4>📖 Theory</h4><ul><li>MCQs + True/False</li><li>Fill in the blanks</li><li>Diagram labelling</li><li>Short answer + Case study</li><li>2 Test Papers (pg 51 & 100)</li></ul></div>
+    <div class="ac"><h4>💻 Practical</h4><ul><li>Scratch Labs (×4 sessions)</li><li>TTS & Translate projects</li><li>Google Sheets data activity</li><li>Google Lens CV demo</li><li>AR demo (Google 3D)</li></ul></div>
+    <div class="ac"><h4>🎯 Skills</h4><ul><li>Data literacy</li><li>Coding logic (advanced)</li><li>AI domain awareness</li><li>Critical thinking (debates)</li><li>Creativity & communication</li></ul></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>🎓 Class 7 · Big Data, AI Domains, Scratch AI & Immersive Technologies · Online Lesson Plan</p>
+  <p style="margin-top:6px;">6 Chapters · 20 Lessons · 7 Projects · 2 Test Papers · 4 Advanced Scratch Labs</p>
+  <p style="margin-top:6px;">70% Practical · 20% Discussion · 10% Theory · Explain → Demo → Practice → Project</p>
+</footer>
+
+<script>
+  function toggle(id){
+    const el=document.getElementById(id);
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
